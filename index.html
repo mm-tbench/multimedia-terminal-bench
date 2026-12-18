@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MultiMedia-TerminalBench: Evaluating Terminal Agents on Multimedia-File Tasks</title>
-<meta name="description" content="MultiMedia-TerminalBench (MMTB) is a Harbor-native benchmark of 105 tasks evaluating terminal agents that must understand audio, video, and image content and act on it through persistent file workflows.">
-<meta name="keywords" content="benchmark, terminal agent, multimodal, audio, video, evaluation, Harbor, multimedia">
-<meta name="author" content="Chiyeong Heo, Jaechang Kim, Junhyuk Kwon, Hoyoung Kim, Dongmin Park, Jonghyun Lee, Jungseul Ok">
+<meta name="description" content="MultiMedia-TerminalBench (MMTB) is a Harbor-native benchmark of 105 tasks evaluating terminal agents that must understand audio, video, and image content and act on it through persistent file workflows. Accepted to ICLR 2027.">
+<meta name="keywords" content="benchmark, terminal agent, multimodal, audio, video, evaluation, Harbor, multimedia, ICLR 2027">
+<meta name="author" content="Chiyeong Heo, Jaechang Kim, Junhyuk Kwon, Hoyoung Kim, Dongmin Park, Jonghyun Lee, Beongjun Choi, Jungseul Ok">
 <meta property="og:type" content="article">
 <meta property="og:title" content="MultiMedia-TerminalBench: Evaluating Terminal Agents on Multimedia-File Tasks">
-<meta property="og:description" content="A Harbor-native benchmark of 105 tasks for terminal agents that must understand multimedia content and act on it through persistent file workflows.">
+<meta property="og:description" content="A Harbor-native benchmark of 105 tasks for terminal agents that must understand multimedia content and act on it through persistent file workflows. Accepted to ICLR 2027.">
 <meta property="og:image" content="static/images/figure1.png">
 <meta property="og:url" content="https://mm-tbench.github.io/multimedia-terminal-bench/">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
@@ -25,25 +25,34 @@
   --muted: #5A5A5A;
 }
 html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--ink); }
-.hero-mmtb { padding: 4rem 1.5rem 2rem; background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FC 100%); }
+.hero-mmtb { padding: 3.5rem 1.5rem 2rem; background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FC 100%); }
+.venue-wrap { text-align: center; margin-bottom: 1rem; }
+.venue-badge {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.32rem 0.9rem; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+  border: 1px solid rgba(47, 92, 153, 0.24);
+  font-weight: 700; font-size: 0.88rem; letter-spacing: 0.01em;
+}
 .title-mmtb {
   font-weight: 800;
   font-size: clamp(1.7rem, 3.6vw, 2.25rem);
   line-height: 1.18; letter-spacing: -0.018em;
-  text-align: center; max-width: 1180px; margin: 0 auto 1.4rem;
+  text-align: center; max-width: 1180px; margin: 0 auto 1.25rem;
 }
 .title-mmtb .subtitle-line { white-space: nowrap; }
 @media (max-width: 720px) { .title-mmtb .subtitle-line { white-space: normal; } }
 .title-mmtb .accent { color: var(--accent); }
 .subtitle-mmtb {
   text-align: center; color: var(--muted); font-size: 1.05rem;
-  max-width: 700px; margin: 0 auto 2rem;
+  max-width: 720px; margin: 0 auto 1.8rem;
 }
 .authors {
-  text-align: center; max-width: 1200px; margin: 0 auto 0.6rem;
-  font-size: 1rem; line-height: 1.7; white-space: nowrap;
+  text-align: center; max-width: 960px; margin: 0 auto 0.6rem;
+  font-size: 1.02rem; line-height: 1.75;
 }
-@media (max-width: 880px) { .authors { white-space: normal; } }
+.authors .author-line { display: block; }
+@media (max-width: 760px) { .authors .author-line { display: inline; } }
 .authors a { color: var(--ink); }
 .authors sup { color: var(--accent); font-weight: 600; }
 .affiliations {
@@ -60,7 +69,7 @@ html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
 .contact .fa-envelope { margin-right: 0.4rem; opacity: 0.7; }
 .link-row {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem;
-  margin: 0 auto 2.5rem; max-width: 900px;
+  margin: 0 auto 2.5rem; max-width: 960px;
 }
 .link-pill {
   display: inline-flex; align-items: center; gap: 0.5rem;
@@ -70,6 +79,7 @@ html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
   transition: transform 0.12s ease, opacity 0.12s ease;
 }
 .link-pill:hover { transform: translateY(-1px); opacity: 0.92; }
+.link-pill.accent-pill { background: var(--accent); }
 .link-pill.outline { background: transparent; color: var(--ink) !important; border: 1.5px solid var(--ink); }
 .hero-figure {
   max-width: 1100px; margin: 0 auto;
@@ -85,13 +95,21 @@ html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
   margin-bottom: 1.1rem;
 }
 .section-mmtb p { font-size: 1.05rem; line-height: 1.75; color: #2A2A2A; }
-.results-table { font-size: 0.95rem; margin: 1rem 0; }
-.results-table th, .results-table td { padding: 0.55rem 0.75rem; }
-.results-table thead th { color: var(--muted); font-weight: 600; }
-.results-table .num { font-variant-numeric: tabular-nums; text-align: right; }
+.section-mmtb p + p { margin-top: 0.95rem; }
+.results-table { font-size: 0.92rem; margin: 1rem 0; }
+.results-table th, .results-table td { padding: 0.5rem 0.68rem; vertical-align: middle; }
+.results-table thead th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.results-table .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.results-table .sd { color: var(--muted); font-size: 0.8em; font-weight: 400; margin-left: 0.12rem; }
+.results-table tbody tr.group-row td {
+  background: #F4F6FA; color: var(--accent); font-weight: 700; font-size: 0.84rem;
+  letter-spacing: 0.02em; text-transform: uppercase; padding-top: 0.45rem; padding-bottom: 0.45rem;
+  border-top: 1.5px solid #D8E0EC;
+}
 .results-table tbody tr.highlight { background: var(--accent-soft); }
 .results-table tbody tr.highlight td { font-weight: 600; }
-.results-note { font-size: 0.92rem; color: var(--muted); margin-top: 0.5rem; }
+.results-table .best { font-weight: 700; color: var(--ink); }
+.results-note { font-size: 0.92rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.55; }
 
 .stat-grid {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem;
@@ -113,6 +131,24 @@ html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
   .stat-num { font-size: 1.55rem; }
 }
 
+.validation-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+  margin-top: 1.8rem;
+}
+@media (max-width: 720px) {
+  .validation-grid { grid-template-columns: 1fr; }
+}
+.validation-card {
+  background: #F7F9FC; border: 1px solid #E2E8F2; border-radius: 10px;
+  padding: 1.15rem 1.25rem;
+}
+.validation-card h3 {
+  font-weight: 700; font-size: 1.02rem; color: var(--accent); margin-bottom: 0.45rem;
+}
+.validation-card p {
+  font-size: 0.95rem; line-height: 1.6; color: #2A2A2A; margin: 0;
+}
+
 .meta-cat-row { margin-top: 1.5rem; }
 .meta-cat {
   padding: 0.55rem 0; border-top: 1px solid #E5E8EE;
@@ -122,18 +158,18 @@ html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
 .meta-cat .muted { color: var(--muted); }
 
 .finding-h3 {
-  font-weight: 700; font-size: 1.15rem; margin: 2rem 0 0.7rem;
+  font-weight: 700; font-size: 1.15rem; margin: 2.2rem 0 0.7rem;
   letter-spacing: -0.005em;
 }
 .findings-list { list-style: none; padding: 0; margin: 0; }
 .findings-list li {
-  padding: 0.7rem 0 0.7rem 1.4rem; position: relative;
+  padding: 0.75rem 0 0.75rem 1.4rem; position: relative;
   font-size: 1rem; line-height: 1.65;
   border-top: 1px solid #E5E8EE;
 }
 .findings-list li:last-child { border-bottom: 1px solid #E5E8EE; }
 .findings-list li::before {
-  content: "→"; position: absolute; left: 0; top: 0.7rem;
+  content: "→"; position: absolute; left: 0; top: 0.75rem;
   color: var(--accent); font-weight: 700;
 }
 .bibtex-block {
@@ -164,6 +200,9 @@ html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
 <body>
 
 <header class="hero-mmtb">
+  <div class="venue-wrap">
+    <span class="venue-badge"><i class="fas fa-award"></i> Accepted to ICLR 2027</span>
+  </div>
   <h1 class="title-mmtb">
     <span class="accent">MultiMedia-TerminalBench:</span><br>
     <span class="subtitle-line">Evaluating Terminal Agents on Multimedia-File Tasks</span>
@@ -175,22 +214,25 @@ html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
   </p>
 
   <div class="authors">
-    Chiyeong&nbsp;Heo<sup>1</sup>,
-    Jaechang&nbsp;Kim<sup>1</sup>,
-    Junhyuk&nbsp;Kwon<sup>1</sup>,
-    Hoyoung&nbsp;Kim<sup>3</sup>,
-    Dongmin&nbsp;Park<sup>4</sup>,
-    Jonghyun&nbsp;Lee<sup>4</sup>,
-    Jungseul&nbsp;Ok<sup>1,2,*</sup>
+    <span class="author-line">
+      Chiyeong&nbsp;Heo<sup>1</sup>,
+      Jaechang&nbsp;Kim<sup>1</sup>,
+      Junhyuk&nbsp;Kwon<sup>1</sup>,
+      Hoyoung&nbsp;Kim<sup>2</sup>,
+    </span>
+    <span class="author-line">
+      Dongmin&nbsp;Park<sup>3</sup>,
+      Jonghyun&nbsp;Lee<sup>3</sup>,
+      Beongjun&nbsp;Choi<sup>3</sup>,
+      Jungseul&nbsp;Ok<sup>1,*</sup>
+    </span>
   </div>
   <div class="affiliations">
-    <sup>1</sup> GSAI, POSTECH
+    <sup>1</sup> POSTECH
     &nbsp;·&nbsp;
-    <sup>2</sup> CSE, POSTECH
+    <sup>2</sup> KAIST
     &nbsp;·&nbsp;
-    <sup>3</sup> National AI Research Lab
-    &nbsp;·&nbsp;
-    <sup>4</sup> Krafton AI
+    <sup>3</sup> KRAFTON AI
     <br>
     <sup>*</sup> Corresponding author
   </div>
@@ -201,6 +243,9 @@ html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
   </div>
 
   <div class="link-row">
+    <a class="link-pill accent-pill" href="https://openreview.net/forum?id=TcT89BDdCC" id="openreview-link" aria-label="OpenReview ICLR 2027">
+      <i class="fas fa-scroll"></i> OpenReview (ICLR 2027)
+    </a>
     <a class="link-pill" href="https://arxiv.org/abs/2605.10966" id="paper-link" aria-label="arXiv preprint">
       <i class="fas fa-file-pdf"></i> arXiv:2605.10966
     </a>
@@ -255,10 +300,10 @@ html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
   <h2>The benchmark at a glance</h2>
 
   <div class="stat-grid">
-    <div class="stat"><div class="stat-num">105</div><div class="stat-lbl">tasks</div></div>
-    <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">meta-categories</div></div>
+    <div class="stat"><div class="stat-num">105</div><div class="stat-lbl">tasks (99 A/V · 6 image/PDF)</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">meta-categories · 16 workflows</div></div>
     <div class="stat"><div class="stat-num">536</div><div class="stat-lbl">media files</div></div>
-    <div class="stat"><div class="stat-num">6 h 54 m</div><div class="stat-lbl">total audio-visual content</div></div>
+    <div class="stat"><div class="stat-num">7 h 05 m</div><div class="stat-lbl">total audio-visual content</div></div>
   </div>
 
   <p>
@@ -272,20 +317,18 @@ html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
   <p>
     <strong>Construction pipeline.</strong> MMTB begins with <strong>163
     candidate scenarios</strong>, each anchored to a specific public URL
-    documenting a <strong>paid practitioner workflow</strong> &mdash;
-    predominantly Upwork and Fiverr gig listings, with casting calls,
-    practitioner forums, and industry standards documents making up the
-    rest &mdash; so the suite captures the multimedia work people are
-    actually paid to do, not synthetic instruction templates. Each scenario
-    is scoped into a concrete task design, scaffolded as a Harbor task, and
-    populated with license-compatible external media or controlled synthetic
-    and derivative assets. The resulting candidate tasks are then filtered
-    through automated checks for task structure, Docker build, media
-    fetching, oracle solvability, and dummy/no-op failure, as well as
-    baseline checks for tasks easily solved by baselines, followed by manual
-    review for trivial shortcuts, unrealistic setups, and redundancy. After
-    filtering, we obtain <strong>105 tasks</strong>, each with asset
-    provenance recorded in <code>media.toml</code>, including source
+    documenting a <strong>paid practitioner workflow</strong>. Most are Upwork
+    and Fiverr gig listings, with casting calls, practitioner forums, and
+    industry standards documents making up the rest &mdash; so the suite
+    captures the multimedia work people are actually paid to do, not synthetic
+    instruction templates. Each scenario is scoped into a concrete task design,
+    scaffolded as a Harbor task, and populated with license-compatible external
+    media or controlled synthetic and derivative assets. Candidates are filtered
+    through automated checks (structure, Docker build, media fetching, oracle
+    solvability, and dummy/no-op failure), baseline screening to catch shortcut-solvable
+    tasks, and manual review of each task and its verifier against screening
+    trajectories. After filtering, we obtain <strong>105 tasks</strong>, each
+    with asset provenance recorded in <code>media.toml</code>, including source
     descriptions, license information, and content hashes.
   </p>
 
@@ -293,7 +336,7 @@ html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
     Tasks are scoped so that a typical
     <code>ffprobe → ffmpeg → frame / ASR → output</code> shell pipeline cannot
     reach the right answer without genuine cross-modal perception. Per-task
-    duration ranges from a few seconds to 49&thinsp;min (median 1&thinsp;m&thinsp;20&thinsp;s).
+    duration ranges from a few seconds to 49&thinsp;min (median 1&thinsp;m&thinsp;24&thinsp;s).
   </p>
 
   <div class="meta-cat-row">
@@ -303,105 +346,171 @@ html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
     <div class="meta-cat"><strong>Personal &amp; education</strong> &nbsp;<span class="muted">user&rsquo;s own media, lecture chaptering, study notes</span></div>
     <div class="meta-cat"><strong>Operations &amp; research</strong> &nbsp;<span class="muted">ML data annotation, smart-device automation, public-safety audits</span></div>
   </div>
+
+  <div class="validation-grid">
+    <div class="validation-card">
+      <h3><i class="fas fa-user-check"></i>&nbsp; Human solvability pilot (40 tasks)</h3>
+      <p>
+        Seven non-author volunteers without professional media-production
+        background received the same instructions as the agents and used GUI
+        software of their choice (no time limit). They passed
+        <strong>72.5%</strong> of tasks (<strong>0.715</strong> partial; median
+        14&thinsp;min/task), compared to <strong>30.0%</strong> binary
+        (<strong>0.405</strong> partial) for Gemini-3.1-Pro + Terminus-MM on the
+        same 40 tasks.
+      </p>
+    </div>
+    <div class="validation-card">
+      <h3><i class="fas fa-clipboard-check"></i>&nbsp; Blind human audit of verifiers</h3>
+      <p>
+        Eight judges who did not build the tasks graded <strong>74</strong> real
+        agent outputs across <strong>39</strong> tasks blind to verifier verdict,
+        model, and harness. Verifier&ndash;judge agreement is
+        <strong>87.8%</strong> (Cohen&rsquo;s &kappa;&nbsp;=&nbsp;<strong>0.76</strong>;
+        false acceptance 11.1%, false rejection 13.2%, or 6.5% counting no-output
+        rejections), matching inter-judge agreement
+        (Fleiss&rsquo; &kappa;&nbsp;=&nbsp;<strong>0.72</strong>).
+      </p>
+    </div>
+  </div>
 </section>
 
 <section class="section-mmtb" id="results">
   <h2>Headline results</h2>
   <p>
-    Standalone terminal agents struggle on MMTB: Codex&nbsp;CLI with GPT-5.2 solves only
-    <strong>16.2%</strong> of tasks. Adding native multimodal perception tools to the
-    agent harness lifts performance substantially, but not every modality contributes
-    equally. <strong>Terminus-MM</strong> &mdash; the harness that exposes
-    <code>view_image</code>, <code>listen_audio</code>, and <code>watch_video</code> &mdash;
-    reaches the highest binary success rate (37.1%) and partial credit (46.9%) on
-    Gemini&nbsp;3.1&nbsp;Pro.
+    Standalone terminal agents struggle on MMTB: both Claude&nbsp;Code (Sonnet-4.6)
+    and Codex&nbsp;CLI (GPT-5.2) solve only <strong>16.2%</strong> of tasks.
+    Across all three omni backbones &mdash; <strong>Gemini-3.1-Pro</strong>,
+    <strong>Gemini-2.5-Flash</strong>, and <strong>Qwen3.5-Omni-Flash</strong> &mdash;
+    harnesses with native audio or video perception outperform both external
+    baselines (<code>Terminus-2</code>, <code>Terminus-KIRA</code>) and the
+    controlled <code>Terminus-T</code> / <code>Terminus-I</code> variants.
+    <strong>Terminus-MM</strong> &mdash; exposing <code>view_image</code>,
+    <code>listen_audio</code>, and <code>watch_video</code> with workspace-aware
+    modality masking &mdash; is the strongest setting on all three backbones,
+    reaching <strong>0.340&thinsp;&plusmn;&thinsp;0.033</strong> binary and
+    <strong>0.458&thinsp;&plusmn;&thinsp;0.012</strong> partial credit on
+    Gemini-3.1-Pro.
   </p>
 
   <div class="table-container">
-    <table class="table is-striped is-fullwidth results-table">
+    <table class="table is-fullwidth results-table">
       <thead>
         <tr>
           <th>Harness</th>
           <th>Backbone</th>
-          <th>Native tools</th>
-          <th class="num">Binary&nbsp;↑</th>
-          <th class="num">Partial&nbsp;↑</th>
+          <th>Modality Access</th>
+          <th class="num">Binary&nbsp;&uarr;</th>
+          <th class="num">Partial&nbsp;&uarr;</th>
+          <th class="num">API&nbsp;&darr;</th>
+          <th class="num">Time&nbsp;&darr;</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td>Terminus-2</td>     <td>Gemini-3.1-Pro</td><td>text only</td>            <td class="num">0.124</td><td class="num">0.162</td></tr>
-        <tr><td>Terminus-KIRA</td>  <td>Gemini-3.1-Pro</td><td>+ image</td>              <td class="num">0.105</td><td class="num">0.159</td></tr>
-        <tr><td>Terminus-A</td>     <td>Gemini-3.1-Pro</td><td>+ audio</td>              <td class="num">0.257</td><td class="num">0.349</td></tr>
-        <tr><td>Terminus-IA</td>    <td>Gemini-3.1-Pro</td><td>+ image + audio</td>      <td class="num">0.333</td><td class="num">0.406</td></tr>
-        <tr><td>Terminus-IV</td>    <td>Gemini-3.1-Pro</td><td>+ image + video</td>      <td class="num">0.333</td><td class="num">0.432</td></tr>
-        <tr class="highlight"><td>Terminus-MM</td><td>Gemini-3.1-Pro</td><td>+ image + audio + video</td><td class="num">0.371</td><td class="num">0.469</td></tr>
-        <tr><td>Claude Code</td>    <td>Sonnet-4.6</td>     <td>+ image (own)</td>        <td class="num">0.162</td><td class="num">0.186</td></tr>
-        <tr><td>Codex CLI</td>      <td>GPT-5.2</td>        <td>+ image (own)</td>        <td class="num">0.162</td><td class="num">0.202</td></tr>
+        <tr class="group-row"><td colspan="7">Gemini-3.1-Pro (Omni backbone)</td></tr>
+        <tr><td>Terminus-2</td>   <td>Gemini-3.1-Pro</td><td>T</td>        <td class="num">0.156<span class="sd">&plusmn;0.033</span></td><td class="num">0.188<span class="sd">&plusmn;0.029</span></td><td class="num best">$0.787</td><td class="num">523s</td></tr>
+        <tr><td>Terminus-T</td>   <td>Gemini-3.1-Pro</td><td>T</td>        <td class="num">0.162</td><td class="num">0.198</td><td class="num">$5.744</td><td class="num">524s</td></tr>
+        <tr><td>Terminus-KIRA</td><td>Gemini-3.1-Pro</td><td>T+I</td>      <td class="num">0.127<span class="sd">&plusmn;0.031</span></td><td class="num">0.162<span class="sd">&plusmn;0.023</span></td><td class="num">$4.500</td><td class="num">531s</td></tr>
+        <tr><td>Terminus-I</td>   <td>Gemini-3.1-Pro</td><td>T+I</td>      <td class="num">0.219</td><td class="num">0.259</td><td class="num">$5.313</td><td class="num">492s</td></tr>
+        <tr><td>Terminus-IA</td>  <td>Gemini-3.1-Pro</td><td>T+I+A</td>    <td class="num best">0.340<span class="sd">&plusmn;0.024</span></td><td class="num">0.427<span class="sd">&plusmn;0.043</span></td><td class="num">$2.760</td><td class="num">393s</td></tr>
+        <tr><td>Terminus-IV</td>  <td>Gemini-3.1-Pro</td><td>T+I+V</td>    <td class="num">0.314<span class="sd">&plusmn;0.050</span></td><td class="num"><u>0.445</u><span class="sd">&plusmn;0.018</span></td><td class="num"><u>$1.890</u></td><td class="num best">368s</td></tr>
+        <tr class="highlight"><td>Terminus-MM</td><td>Gemini-3.1-Pro</td><td>T+I+A+V</td><td class="num best">0.340<span class="sd">&plusmn;0.033</span></td><td class="num best">0.458<span class="sd">&plusmn;0.012</span></td><td class="num">$1.901</td><td class="num"><u>386s</u></td></tr>
+
+        <tr class="group-row"><td colspan="7">Gemini-2.5-Flash (Omni backbone)</td></tr>
+        <tr><td>Terminus-2</td>   <td>Gemini-2.5-Flash</td><td>T</td>      <td class="num">0.060<span class="sd">&plusmn;0.005</span></td><td class="num">0.130<span class="sd">&plusmn;0.006</span></td><td class="num best">$0.190</td><td class="num">205s</td></tr>
+        <tr><td>Terminus-T</td>   <td>Gemini-2.5-Flash</td><td>T</td>      <td class="num">0.048</td><td class="num">0.093</td><td class="num">$0.763</td><td class="num best">133s</td></tr>
+        <tr><td>Terminus-KIRA</td><td>Gemini-2.5-Flash</td><td>T+I</td>    <td class="num">0.073<span class="sd">&plusmn;0.011</span></td><td class="num">0.128<span class="sd">&plusmn;0.001</span></td><td class="num">$0.526</td><td class="num">281s</td></tr>
+        <tr><td>Terminus-I</td>   <td>Gemini-2.5-Flash</td><td>T+I</td>    <td class="num">0.067</td><td class="num">0.119</td><td class="num">$0.697</td><td class="num">189s</td></tr>
+        <tr><td>Terminus-IA</td>  <td>Gemini-2.5-Flash</td><td>T+I+A</td>  <td class="num">0.127<span class="sd">&plusmn;0.020</span></td><td class="num">0.196<span class="sd">&plusmn;0.037</span></td><td class="num">$0.424</td><td class="num">228s</td></tr>
+        <tr><td>Terminus-IV</td>  <td>Gemini-2.5-Flash</td><td>T+I+V</td>  <td class="num"><u>0.194</u><span class="sd">&plusmn;0.027</span></td><td class="num"><u>0.265</u><span class="sd">&plusmn;0.038</span></td><td class="num">$0.327</td><td class="num">209s</td></tr>
+        <tr class="highlight"><td>Terminus-MM</td><td>Gemini-2.5-Flash</td><td>T+I+A+V</td><td class="num best">0.200<span class="sd">&plusmn;0.025</span></td><td class="num best">0.275<span class="sd">&plusmn;0.030</span></td><td class="num"><u>$0.284</u></td><td class="num"><u>175s</u></td></tr>
+
+        <tr class="group-row"><td colspan="7">Qwen3.5-Omni-Flash (Omni backbone)</td></tr>
+        <tr><td>Terminus-2</td>   <td>Qwen3.5-Omni-Flash</td><td>T</td>    <td class="num">0.025<span class="sd">&plusmn;0.005</span></td><td class="num">0.063<span class="sd">&plusmn;0.016</span></td><td class="num best">$0.079</td><td class="num">570s</td></tr>
+        <tr><td>Terminus-KIRA</td><td>Qwen3.5-Omni-Flash</td><td>T+I</td>  <td class="num">0.032<span class="sd">&plusmn;0.011</span></td><td class="num">0.048<span class="sd">&plusmn;0.012</span></td><td class="num"><u>$0.083</u></td><td class="num">592s</td></tr>
+        <tr><td>Terminus-IA</td>  <td>Qwen3.5-Omni-Flash</td><td>T+I+A</td><td class="num">0.044<span class="sd">&plusmn;0.011</span></td><td class="num">0.078<span class="sd">&plusmn;0.017</span></td><td class="num">$0.084</td><td class="num">572s</td></tr>
+        <tr><td>Terminus-IV</td>  <td>Qwen3.5-Omni-Flash</td><td>T+I+V</td><td class="num"><u>0.070</u><span class="sd">&plusmn;0.020</span></td><td class="num"><u>0.113</u><span class="sd">&plusmn;0.031</span></td><td class="num">$0.089</td><td class="num"><u>547s</u></td></tr>
+        <tr class="highlight"><td>Terminus-MM</td><td>Qwen3.5-Omni-Flash</td><td>T+I+A+V</td><td class="num best">0.089<span class="sd">&plusmn;0.005</span></td><td class="num best">0.124<span class="sd">&plusmn;0.010</span></td><td class="num">$0.120</td><td class="num best">501s</td></tr>
+
+        <tr class="group-row"><td colspan="7">Standalone CLI &amp; Text/Image-Only Baselines</td></tr>
+        <tr><td>Claude Code</td>  <td>Sonnet-4.6</td>  <td>T+I</td>        <td class="num">0.162</td><td class="num">0.186</td><td class="num">$1.735</td><td class="num">516s</td></tr>
+        <tr><td>Codex CLI</td>    <td>GPT-5.2</td>     <td>T+I</td>        <td class="num">0.162</td><td class="num">0.202</td><td class="num">$2.532</td><td class="num">529s</td></tr>
+        <tr><td>Terminus-2</td>   <td>GPT-5.2</td>     <td>T</td>          <td class="num">0.105</td><td class="num">0.149</td><td class="num">$0.335</td><td class="num">500s</td></tr>
+        <tr><td>Terminus-KIRA</td><td>GPT-5.2</td>     <td>T+I</td>        <td class="num">0.114</td><td class="num">0.150</td><td class="num">$0.645</td><td class="num">540s</td></tr>
+        <tr><td>Terminus-2</td>   <td>Qwen3.5-122B</td><td>T</td>          <td class="num">0.105</td><td class="num">0.159</td><td class="num">$0.101</td><td class="num">510s</td></tr>
+        <tr><td>Terminus-KIRA</td><td>Qwen3.5-122B</td><td>T+I</td>        <td class="num">0.095</td><td class="num">0.165</td><td class="num">$0.233</td><td class="num">519s</td></tr>
       </tbody>
     </table>
   </div>
 
   <p class="results-note">
-    Mean over 105 tasks. Binary&nbsp;= verifier-passing artifact match. Partial&nbsp;= task-specific partial-credit score.
-    See the paper for cost, latency, modality-masking, and per-category breakdowns.
+    Mean over all 105 tasks (10-minute budget). Rows with &plusmn; report mean&thinsp;&plusmn;&thinsp;SD (and mean cost and time) over three seeds; rows without &plusmn; are single runs.
+    <code>Terminus-T</code> and <code>Terminus-I</code> are the controlled text-only and text+image variants sharing the Terminus-MM code base and prompt skeleton.
+    <strong>Bold</strong> and <u>underline</u> mark the best and second-best per omni backbone.
+    T, I, A, V: text, image, audio, video access.
   </p>
 
   <h3 class="finding-h3">What we find</h3>
   <ul class="findings-list">
     <li><strong>Native multimedia access improves multimedia-file task
-    solving.</strong> Text-only and text-image access are insufficient for
-    many multimedia-file tasks: on Gemini-3.1-Pro, Terminus-2 reaches
-    0.124 binary / 0.162 partial and Terminus-KIRA reaches 0.105 / 0.159.
-    Adding native media access leads to substantially higher performance:
-    Terminus-IA and Terminus-IV each reach 0.333 binary, and Terminus-MM
-    reaches 0.371 binary / 0.469 partial. Image perception is useful as a
-    complement to audio or video evidence, but the main bottleneck in MMTB
-    is access to media cues such as speech, sound events, motion, timing
-    boundaries, and audio-visual alignment. Native multimedia-file access
-    is an essential component of effective task solving in MMTB.</li>
+    solving.</strong> Across all three omni backbones (Gemini-3.1-Pro,
+    Gemini-2.5-Flash, and Qwen3.5-Omni-Flash), harnesses with native audio or
+    video access outperform both external baselines (Terminus-2 and
+    Terminus-KIRA) and, on both Gemini backbones, the controlled Terminus-T
+    and Terminus-I variants. Full Terminus-MM is the strongest setting on all
+    three backbones (reaching <strong>0.340&thinsp;&plusmn;&thinsp;0.033</strong>
+    binary / <strong>0.458&thinsp;&plusmn;&thinsp;0.012</strong> partial on
+    Gemini-3.1-Pro, <strong>0.200</strong> / <strong>0.275</strong> on
+    Gemini-2.5-Flash, and <strong>0.089</strong> / <strong>0.124</strong> on
+    Qwen3.5-Omni-Flash). Muting the soundtrack passed by
+    <code>watch_video</code> drops Terminus-IV close to image-only access on
+    both Gemini backbones, showing that audio-visual cues &mdash; speech, sound
+    events, motion, timing boundaries, and cross-modal alignment &mdash; are the
+    central bottleneck.</li>
 
     <li><strong>Command-line conversions are less efficient than native
     access.</strong> When native perception for a required modality is
-    unavailable, agents inspect media through command-line conversion
-    tools. Conversion-heavy successful runs incur substantially higher
-    overhead: average API-cost ratios range from
-    <strong>1.63&times; to 7.72&times;</strong>, with worst cases reaching
+    unavailable, agents inspect media through command-line conversion tools.
+    On matched co-success tasks with Gemini-3.1-Pro, conversion-heavy runs
+    incur average API-cost ratios of <strong>1.63&times; to 7.77&times;</strong>
+    relative to Terminus-MM, with worst cases reaching
     <strong>30.11&times;</strong> when native video is missing and
     <strong>42.49&times;</strong> when native audio is missing. Turn ratios
-    also increase in most settings, with a worst case of 8.10&times;. This
-    overhead stems from a longer evidence-acquisition path: the agent must
-    choose an intermediate representation, run the corresponding tools,
-    interpret lossy derived evidence, and often retry before producing the
-    final artifact.</li>
+    also increase in most settings, reaching a worst case of
+    <strong>9.83&times;</strong>.</li>
 
     <li><strong>Multimedia terminal harnesses need both native access and
-    tool-use ability.</strong> Terminus-MM and Codex CLI solve overlapping
-    but non-nested task sets across the 105-task suite:
-    <strong>28</strong> tasks are solved only by Terminus-MM,
+    tool-use ability.</strong> Terminus-MM (Gemini-3.1-Pro) and Codex CLI
+    (GPT-5.2) solve overlapping but non-nested task sets across the 105-task
+    suite: <strong>28</strong> tasks are solved only by Terminus-MM,
     <strong>6</strong> only by Codex CLI, <strong>11</strong> by both, and
-    <strong>60</strong> by neither. Terminus-MM-only tasks tend to require
-    native modality understanding; Codex-CLI-only tasks tend to be cases
-    where command-line conversion tools are sufficient. A dedicated harness
-    for multimedia-file tasks therefore needs both native access and
-    tool-use ability. Within Terminus-MM, removing workspace-aware
-    modality masking lowers both binary and partial success on each
-    backbone, suggesting that an unmasked tool list can draw the agent into
-    redundant evidence gathering over unnecessary modalities.</li>
+    <strong>60</strong> by neither. Giving Terminus-T and Terminus-I a
+    preinstalled media-processing toolkit does not close their gap to native
+    access on Gemini-2.5-Flash. Within Terminus-MM, removing workspace-aware
+    modality masking lowers both binary and partial success on each backbone,
+    suggesting that an unmasked tool list can draw the agent into redundant
+    evidence gathering over unnecessary modalities.</li>
 
-    <li><strong>Failure modes differ between native-media and terminal
-    agents.</strong> Labelling every binary-failed run across
-    66 Terminus-MM and 88 Codex CLI failures, Terminus-MM and Codex CLI
-    fail in different parts of the workflow. Terminus-MM still has a large
-    model-reasoning component: <strong>47%</strong> of its failed runs end
-    with the model misinterpreting or misusing available evidence;
-    tool-operation failures (tool setup, tool execution, and tool failure
-    together) account for <strong>24%</strong>. By contrast, Codex CLI
-    shows a much larger tool-use failure footprint: setup and execution
-    timeouts alone account for <strong>39%</strong> of its failures, and
-    adding tool failures and low precision raises the strict tool-operation
-    share to about <strong>47%</strong>. Missing native audio-video
-    perception forces the agent to externalize perceptual evidence through
-    a longer terminal pipeline.</li>
+    <li><strong>Failure modes differ between Terminus-MM and Codex
+    CLI.</strong> Labelling every binary-failed run across 66 Terminus-MM and
+    88 Codex CLI failures reveals distinct bottlenecks. For Terminus-MM,
+    <strong>47.0%</strong> of failed runs end with the model misinterpreting or
+    misusing available evidence, while tool-operation failures (setup,
+    execution, tool failure, and low precision) account for
+    <strong>25.8%</strong>. For Codex CLI, which reaches audio and video only
+    through command-line conversions, tool-operation failures account for
+    <strong>46.6%</strong>, with setup and execution timeouts alone at
+    <strong>38.6%</strong>.</li>
+
+    <li><strong>Substantial headroom confirmed by human solvability and
+    verifier audits.</strong> On a 40-task pilot, non-expert volunteers using
+    GUI software pass <strong>72.5%</strong> of tasks versus
+    <strong>30.0%</strong> for Gemini-3.1-Pro + Terminus-MM, and a 5&ndash;20
+    minute budget sweep on Gemini-2.5-Flash shows that longer time budgets do
+    not close the gap. Sensitivity sweeps over verifier thresholds and a blind
+    audit of 74 outputs (<strong>87.8%</strong> verifier&ndash;judge
+    agreement, Cohen&rsquo;s &kappa;&nbsp;=&nbsp;0.76) confirm that the
+    native-access advantage is not an artifact of verifier settings.</li>
   </ul>
 </section>
 
@@ -409,14 +518,15 @@ html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
   <h2>BibTeX</h2>
   <div class="bibtex-block">
     <button class="copy-btn" type="button" onclick="copyBibtex()">Copy</button>
-<pre id="bibtex-text">@misc{heo2026mmtbevaluatingterminalagents,
+<pre id="bibtex-text">@inproceedings{heo2027mmtb,
       title={MMTB: Evaluating Terminal Agents on Multimedia-File Tasks},
-      author={Chiyeong Heo and Jaechang Kim and Junhyuk Kwon and Hoyoung Kim and Dongmin Park and Jonghyun Lee and Jungseul Ok},
-      year={2026},
+      author={Chiyeong Heo and Jaechang Kim and Junhyuk Kwon and Hoyoung Kim and Dongmin Park and Jonghyun Lee and Beongjun Choi and Jungseul Ok},
+      booktitle={International Conference on Learning Representations (ICLR)},
+      year={2027},
+      url={https://openreview.net/forum?id=TcT89BDdCC},
       eprint={2605.10966},
       archivePrefix={arXiv},
       primaryClass={cs.MM},
-      url={https://arxiv.org/abs/2605.10966},
 }</pre>
   </div>
 </section>
@@ -425,11 +535,13 @@ html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
   <p>
     Built on the <a href="https://github.com/harbor-framework/harbor">Harbor</a> task format
     &nbsp;·&nbsp;
+    <a href="https://openreview.net/forum?id=TcT89BDdCC">OpenReview</a>
+    &nbsp;·&nbsp;
     <a href="https://github.com/mm-tbench/multimedia-terminal-bench">Code</a>
     &nbsp;·&nbsp;
     <a href="https://huggingface.co/datasets/mm-tbench/mmtb-media">Dataset</a>
   </p>
-  <p style="margin-top: 0.6rem;">© 2026 The MMTB Authors. Released under MIT.</p>
+  <p style="margin-top: 0.6rem;">&copy; 2026&ndash;2027 The MMTB Authors. Released under MIT.</p>
 </footer>
 
 <script>
