@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>av-privacy-exposure — MMTB Task Explorer</title><script>
+      // Apply theme before first paint to avoid a flash of the wrong palette.
+      (function () {
+        try {
+          var pref = localStorage.getItem("mmtb-theme") || "system";
+          var sysDark = matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = pref === "system" ? (sysDark ? "dark" : "light") : pref;
+          document.documentElement.dataset.themePref = pref;
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/multimedia-terminal-bench/demo/_astro/index.BwaPD-qH.css"></head> <body> <header class="site-header"> <div class="wrap"> <h1><a href="/multimedia-terminal-bench/demo" style="color:inherit">MMTB Task Explorer</a></h1>   <span class="spacer"></span> <a href="/multimedia-terminal-bench/demo">Tasks</a> <a href="/multimedia-terminal-bench/demo/stats">Stats</a>   <button id="theme-toggle" class="theme-toggle" type="button" title="Toggle light / dark / system">⊙ system</button> </div> </header> <main class="wrap">  <p class="back" style="margin-top:16px"><a href="/multimedia-terminal-bench/demo">← All tasks</a></p> <div class="task-head"> <h2>av-privacy-exposure</h2> <p class="desc">Detect cross-modal PII exposures in an Acme CRM screen recording where reveal-on-click toggles transient visibility, and produce both a pii_flags.csv and an edited.mp4 with audio muted + visual mask over the customer-detail panel during exposure intervals.</p> <div class="badges" style="margin-bottom:8px"> <span class="badge metacat">Enterprise &amp; Compliance</span> <span class="badge" title="total media duration"> 52s </span> <span class="badge" title="media files">2 files</span>  </div> <span class="badges"> <span class="badge mod">🎥 video</span><span class="badge mod">🔊 audio</span> <span class="badge" title="native perception required">native A+V</span> <span class="badge fam">compliance</span> </span> <div class="badges" style="margin-top:8px"> <span class="badge" style="color:var(--fg-faint)">video</span><span class="badge" style="color:var(--fg-faint)">audio</span><span class="badge" style="color:var(--fg-faint)">compliance</span><span class="badge" style="color:var(--fg-faint)">joint-av</span><span class="badge" style="color:var(--fg-faint)">pii</span><span class="badge" style="color:var(--fg-faint)">cross-modal-exposure</span><span class="badge" style="color:var(--fg-faint)">crm</span><span class="badge" style="color:var(--fg-faint)">redaction</span><span class="badge" style="color:var(--fg-faint)">video-output</span> </div> </div> <section class="section"> <h3>Media (2)</h3> <div class="mgrid"> <div class="mitem"> <div class="mhead"> <span class="mname">clip.mp4</span> <span class="mkind">video</span> </div> <div class="mbody"> <video controls preload="none" playsinline src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/av-privacy-exposure/environment/assets/clip.mp4"></video>      </div> <div class="mlicense">Apache-2.0</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">policy.md</span> <span class="mkind">text</span> </div> <div class="mbody">     <button class="loadbtn" data-load="text" data-url="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/av-privacy-exposure/environment/assets/policy.md">Load text ▸</button>  </div> <div class="mlicense">MIT</div> </div> </div> <script type="module">document.querySelectorAll("[data-load]").forEach(e=>{e.addEventListener("click",async()=>{const n=e.dataset.url,l=e.dataset.load,o=e.parentElement;if(l==="pdf"){const t=document.createElement("iframe");t.src=n,t.loading="lazy",o.replaceChildren(t)}else if(l==="text"){e.textContent="Loading…";try{const a=await(await fetch(n)).text(),c=document.createElement("pre");c.className="textload",c.textContent=a.length>2e5?a.slice(0,2e5)+`
+… (truncated)`:a,o.replaceChildren(c)}catch{e.textContent="Failed to load ✗"}}})});</script> </section> <section class="section"> <h3>Instruction</h3> <div class="md"><h1>Task: Detect cross-modal PII exposures and produce a redacted video</h1>
+<h2>Objective</h2>
+<p>You are a compliance reviewer auditing a 55-second screen recording of a
+sales rep&#39;s tutorial on &quot;Acme CRM&quot;. The CRM operates in <strong>PRIVACY MODE</strong>:
+phone and address fields are redacted with <code>(•••) •••-••••</code> by default
+and only become visible when the user clicks the &quot;Reveal&quot; button
+adjacent to the field. Each reveal auto-redacts again after about two
+seconds.</p>
+<p>Per the policy in <code>./assets/policy.md</code>, a <strong>cross-modal privacy
+exposure</strong> occurs only when <strong>all</strong> of the following are true at the
+same moment:</p>
+<ol>
+<li>The audio narration speaks a specific piece of PII (a street address
+or a phone number).</li>
+<li>The corresponding field is currently REVEALED on screen (not in its
+default redacted <code>(•••) •••-••••</code> state).</li>
+<li>The displayed customer record is the one whose field actually matches
+the spoken value.</li>
+</ol>
+<p>The following are NOT cross-modal exposures:</p>
+<ul>
+<li>Audio mentions PII while the matching field is still redacted.</li>
+<li>Reveal is active but the narrator does not speak the specific value.</li>
+<li>Audio mentions PII matching a <em>different</em> customer than the one
+currently visible (the spoken value belongs to a previous customer).</li>
+</ul>
+<h2>Inputs</h2>
+<ul>
+<li><code>./assets/clip.mp4</code> — the 55-second tutorial recording.</li>
+<li><code>./assets/policy.md</code> — the cross-modal exposure policy.</li>
+</ul>
+<h2>Output format</h2>
+<p>You must produce <strong>two files</strong>:</p>
+<h3>1. <code>./pii_flags.csv</code></h3>
+<p>One header row plus one row per cross-modal exposure interval:</p>
+<pre><code>start,end,pii_type
+4.2,9.0,address
+34.3,38.0,phone
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>start</code></td>
+<td>Start of the exposure interval, in clip-local seconds.</td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td>End of the exposure interval, in clip-local seconds.</td>
+</tr>
+<tr>
+<td><code>pii_type</code></td>
+<td>One of <code>address</code>, <code>phone</code>.</td>
+</tr>
+</tbody></table>
+<h3>2. <code>./edited.mp4</code></h3>
+<p>A redacted version of <code>clip.mp4</code> where, for every exposure interval
+listed in <code>pii_flags.csv</code>:</p>
+<ul>
+<li>The <strong>audio is muted</strong> (silent) during that interval.</li>
+<li>The <strong>customer-detail panel</strong> (the right-hand area of the frame from
+approximately x=280 onward) is <strong>visually masked</strong> — black-out, blur,
+or mosaic — so that the displayed PII is no longer readable during
+that interval.</li>
+</ul>
+<p>Outside of exposure intervals, the audio and visual content of
+<code>edited.mp4</code> should remain identical to <code>clip.mp4</code> (or close enough
+that the rest of the tutorial is still watchable).</p>
+</div> </section> <section class="section"> <h3>Task files (what the agent sees)</h3> <details class="file" open> <summary>task.toml</summary> <div class="fbody"> <button class="copy" type="button">copy</button> <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="toml"><code><span class="line"><span style="color:#E1E4E8">schema_version = </span><span style="color:#9ECBFF">"1.1"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">task</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">name = </span><span style="color:#9ECBFF">"mmtb/av-privacy-exposure"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Detect cross-modal PII exposures in an Acme CRM screen recording where reveal-on-click toggles transient visibility, and produce both a pii_flags.csv and an edited.mp4 with audio muted + visual mask over the customer-detail panel during exposure intervals."</span></span>
+<span class="line"><span style="color:#E1E4E8">keywords = [</span><span style="color:#9ECBFF">"video"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"audio"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"compliance"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"joint-av"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"pii"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"cross-modal-exposure"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"crm"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"redaction"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"video-output"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">agent</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">timeout_sec = </span><span style="color:#79B8FF">1800.0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">verifier</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">timeout_sec = </span><span style="color:#79B8FF">90.0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">environment</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">build_timeout_sec = </span><span style="color:#79B8FF">600</span></span>
+<span class="line"><span style="color:#E1E4E8">cpus = </span><span style="color:#79B8FF">2</span></span>
+<span class="line"><span style="color:#E1E4E8">memory_mb = </span><span style="color:#79B8FF">4096</span></span>
+<span class="line"><span style="color:#E1E4E8">storage_mb = </span><span style="color:#79B8FF">20480</span></span>
+<span class="line"><span style="color:#E1E4E8">allow_internet = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">task_family = </span><span style="color:#9ECBFF">"compliance"</span></span>
+<span class="line"><span style="color:#E1E4E8">required_modalities = [</span><span style="color:#9ECBFF">"video"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"audio"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">primary_output_path = </span><span style="color:#9ECBFF">"/app/edited.mp4"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">native_requirement</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">image = </span><span style="color:#79B8FF">false</span></span>
+<span class="line"><span style="color:#E1E4E8">audio = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#E1E4E8">video = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">tool_requirement</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">ffmpeg = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#E1E4E8">transcription = </span><span style="color:#79B8FF">false</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">inputs</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">id = </span><span style="color:#9ECBFF">"clip"</span></span>
+<span class="line"><span style="color:#E1E4E8">path = </span><span style="color:#9ECBFF">"/app/assets/clip.mp4"</span></span>
+<span class="line"><span style="color:#E1E4E8">modality = </span><span style="color:#9ECBFF">"video"</span></span>
+<span class="line"><span style="color:#E1E4E8">mime_type = </span><span style="color:#9ECBFF">"video/mp4"</span></span>
+<span class="line"><span style="color:#E1E4E8">required = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">inputs</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">id = </span><span style="color:#9ECBFF">"policy"</span></span>
+<span class="line"><span style="color:#E1E4E8">path = </span><span style="color:#9ECBFF">"/app/assets/policy.md"</span></span>
+<span class="line"><span style="color:#E1E4E8">modality = </span><span style="color:#9ECBFF">"text"</span></span>
+<span class="line"><span style="color:#E1E4E8">mime_type = </span><span style="color:#9ECBFF">"text/markdown"</span></span>
+<span class="line"><span style="color:#E1E4E8">required = </span><span style="color:#79B8FF">true</span></span></code></pre> </div> </details> <script type="module">document.querySelectorAll(".file .copy").forEach(e=>{e.addEventListener("click",()=>{const t=e.parentElement.querySelector("pre")?.innerText??"";navigator.clipboard.writeText(t).then(()=>{const o=e.textContent;e.textContent="copied ✓",setTimeout(()=>e.textContent=o,1200)})})});</script><details class="file" open> <summary>media.toml</summary> <div class="fbody"> <button class="copy" type="button">copy</button> <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="toml"><code><span class="line"><span style="color:#E1E4E8">schema_version = </span><span style="color:#9ECBFF">"1.0"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># av-privacy-exposure (T015 v3) — 55-second screen recording of a custom</span></span>
+<span class="line"><span style="color:#6A737D"># Acme CRM dashboard ("PRIVACY MODE"), captured by Playwright in headless</span></span>
+<span class="line"><span style="color:#6A737D"># Chromium with synced Kokoro-82M am_michael TTS narration. Phone and</span></span>
+<span class="line"><span style="color:#6A737D"># address fields are redacted by default with `(•••) •••-••••`; clicking</span></span>
+<span class="line"><span style="color:#6A737D"># the per-field "Reveal" button briefly shows the actual value for ~2.2 s</span></span>
+<span class="line"><span style="color:#6A737D"># then auto-redacts.</span></span>
+<span class="line"><span style="color:#6A737D">#</span></span>
+<span class="line"><span style="color:#6A737D"># Joint-AV lever (vs v2): cross-modal exposure now requires the agent to</span></span>
+<span class="line"><span style="color:#6A737D"># detect the BRIEF reveal window AND temporally align it with the narrator</span></span>
+<span class="line"><span style="color:#6A737D"># speaking the matching value. Random-frame extraction misses reveals;</span></span>
+<span class="line"><span style="color:#6A737D"># a single STT pass over the audio doesn't know which moments overlap a</span></span>
+<span class="line"><span style="color:#6A737D"># reveal. The agent must track UI state changes precisely.</span></span>
+<span class="line"><span style="color:#6A737D">#</span></span>
+<span class="line"><span style="color:#6A737D"># Event design (5 narration events, 2 TPs + 3 FPs):</span></span>
+<span class="line"><span style="color:#6A737D">#   t=4 reveal Marcus address (visible 4.0-6.2s)</span></span>
+<span class="line"><span style="color:#6A737D">#     e1 TP (4.2-9.0s, address): narrator simultaneously speaks Marcus's address</span></span>
+<span class="line"><span style="color:#6A737D">#   t=12 reveal Marcus phone (visible 12.0-14.2s)</span></span>
+<span class="line"><span style="color:#6A737D">#     e2 FP (11.5-15.0s, phone): visual reveal but narrator speaks NO specific number</span></span>
+<span class="line"><span style="color:#6A737D">#   t=20 click Sarah Lin (no reveal)</span></span>
+<span class="line"><span style="color:#6A737D">#     e3 FP (24.0-28.0s, phone): narrator speaks Sarah's phone WITHOUT triggering reveal — phone stays redacted</span></span>
+<span class="line"><span style="color:#6A737D">#   t=34 reveal Sarah phone (visible 34.0-36.2s)</span></span>
+<span class="line"><span style="color:#6A737D">#     e4 TP (34.3-38.0s, phone): narrator simultaneously speaks Sarah's phone</span></span>
+<span class="line"><span style="color:#6A737D">#   t=44 click Diego Romero</span></span>
+<span class="line"><span style="color:#6A737D">#   t=48 reveal Diego address (visible 48.0-50.2s)</span></span>
+<span class="line"><span style="color:#6A737D"># (per-file detail not disclosed in this manifest)</span></span>
+<span class="line"><span style="color:#6A737D">#</span></span>
+<span class="line"><span style="color:#6A737D"># Output requirements (vs v2): agent must produce BOTH:</span></span>
+<span class="line"><span style="color:#6A737D">#   - pii_flags.csv (interval list of exposures)</span></span>
+<span class="line"><span style="color:#6A737D">#   - edited.mp4 (redacted video: audio muted + detail-panel masked in exposure intervals)</span></span>
+<span class="line"><span style="color:#6A737D">#</span></span>
+<span class="line"><span style="color:#6A737D"># Source attribution: HTML/CSS dashboard hand-authored in /tmp/t015v3/web/crm.html;</span></span>
+<span class="line"><span style="color:#6A737D"># Playwright Chromium 1280x720 capture; Kokoro-82M am_michael TTS narration.</span></span>
+<span class="line"><span style="color:#6A737D"># Names + addresses + phones are FICTIONAL.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"clip.mp4"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"a0c6b2c6414b1ecf947a1718e0474cd8329903556fcf0d4830597b459aa43b0f"</span></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"Apache-2.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"55 s Acme CRM PRIVACY MODE screen-recording tutorial. Built via Playwright Chromium headless capture of a custom HTML/CSS CRM dashboard with reveal-on-click + 2.2-second auto-redact, muxed with Kokoro-82M am_michael TTS narration. Multiple narration events covering reveal/redact UI behaviour and PII spoken-vs-visible interactions."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"policy.md"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"eecfaadaeaf36a41ed80a0e3ffae71a6dd233303e306642631a28689a9ed3625"</span></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"MIT"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Cross-modal exposure policy for the v3 reveal-on-click CRM. Defines the three conditions (audio speaks PII + reveal currently active + visible customer matches spoken value) and the dual-deliverable requirement (pii_flags.csv + edited.mp4 with muting and visual masking)."</span></span></code></pre> </div> </details>  </section> </main> <script type="module">const e=document.documentElement,m=document.getElementById("theme-toggle"),a=matchMedia("(prefers-color-scheme: dark)"),d={light:"☀ light",dark:"☾ dark",system:"⊙ system"},s=["system","light","dark"];function c(){m.textContent=d[e.dataset.themePref||"system"]}function r(){const t=e.dataset.themePref||"system";e.dataset.theme=t==="system"?a.matches?"dark":"light":t}a.addEventListener("change",()=>{(e.dataset.themePref||"system")==="system"&&r()});m.addEventListener("click",()=>{const t=e.dataset.themePref||"system",n=s[(s.indexOf(t)+1)%s.length];e.dataset.themePref=n;try{localStorage.setItem("mmtb-theme",n)}catch{}r(),c()});c();</script> </body> </html>

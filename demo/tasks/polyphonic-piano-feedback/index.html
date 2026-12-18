@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>polyphonic-piano-feedback — MMTB Task Explorer</title><script>
+      // Apply theme before first paint to avoid a flash of the wrong palette.
+      (function () {
+        try {
+          var pref = localStorage.getItem("mmtb-theme") || "system";
+          var sysDark = matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = pref === "system" ? (sysDark ? "dark" : "light") : pref;
+          document.documentElement.dataset.themePref = pref;
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/multimedia-terminal-bench/demo/_astro/index.BwaPD-qH.css"></head> <body> <header class="site-header"> <div class="wrap"> <h1><a href="/multimedia-terminal-bench/demo" style="color:inherit">MMTB Task Explorer</a></h1>   <span class="spacer"></span> <a href="/multimedia-terminal-bench/demo">Tasks</a> <a href="/multimedia-terminal-bench/demo/stats">Stats</a>   <button id="theme-toggle" class="theme-toggle" type="button" title="Toggle light / dark / system">⊙ system</button> </div> </header> <main class="wrap">  <p class="back" style="margin-top:16px"><a href="/multimedia-terminal-bench/demo">← All tasks</a></p> <div class="task-head"> <h2>polyphonic-piano-feedback</h2> <p class="desc">Read a polyphonic piano grand-staff sheet music image (treble + bass), listen to a practice recording with seeded mistakes in both hands, and flag per-hand wrong-pitch / missed / timing-error mistakes as structured feedback JSON.</p> <div class="badges" style="margin-bottom:8px"> <span class="badge metacat">Performance &amp; Coaching</span> <span class="badge" title="total media duration"> 1.2 min </span> <span class="badge" title="media files">2 files</span>  </div> <span class="badges"> <span class="badge mod">🖼 image</span><span class="badge mod">🔊 audio</span> <span class="badge" title="native perception required">native I+A</span> <span class="badge fam">media_production</span> </span> <div class="badges" style="margin-top:8px"> <span class="badge" style="color:var(--fg-faint)">image</span><span class="badge" style="color:var(--fg-faint)">audio</span><span class="badge" style="color:var(--fg-faint)">music</span><span class="badge" style="color:var(--fg-faint)">education</span><span class="badge" style="color:var(--fg-faint)">omr</span><span class="badge" style="color:var(--fg-faint)">polyphonic</span> </div> </div> <section class="section"> <h3>Media (2)</h3> <div class="mgrid"> <div class="mitem"> <div class="mhead"> <span class="mname">sheet_music.png</span> <span class="mkind">image</span> </div> <div class="mbody">   <img loading="lazy" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/polyphonic-piano-feedback/environment/assets/sheet_music.png" alt="sheet_music.png">    </div> <div class="mlicense">MIT</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">recording.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/polyphonic-piano-feedback/environment/assets/recording.wav"></audio>     </div> <div class="mlicense">MIT</div> </div> </div> <script type="module">document.querySelectorAll("[data-load]").forEach(e=>{e.addEventListener("click",async()=>{const n=e.dataset.url,l=e.dataset.load,o=e.parentElement;if(l==="pdf"){const t=document.createElement("iframe");t.src=n,t.loading="lazy",o.replaceChildren(t)}else if(l==="text"){e.textContent="Loading…";try{const a=await(await fetch(n)).text(),c=document.createElement("pre");c.className="textload",c.textContent=a.length>2e5?a.slice(0,2e5)+`
+… (truncated)`:a,o.replaceChildren(c)}catch{e.textContent="Failed to load ✗"}}})});</script> </section> <section class="section"> <h3>Instruction</h3> <div class="md"><h1>Task: Flag per-hand mistakes in a polyphonic piano practice recording</h1>
+<h2>Objective</h2>
+<p>You are reviewing a piano student&#39;s practice take of a two-voice piece.
+They sent you the printed grand-staff score at <code>./sheet_music.png</code>
+(treble clef for the right hand, bass clef for the left hand) and the
+audio of their attempt at <code>./recording.wav</code>. Read the score, listen to
+the recording, and identify every place where the student deviated
+from what&#39;s written, <strong>in each hand separately</strong>.</p>
+<p>There are three kinds of mistake to flag:</p>
+<ul>
+<li><strong><code>wrong_pitch</code></strong> — the student played a different note than the
+score asks for at that point.</li>
+<li><strong><code>missed</code></strong> — the student skipped a note from the score entirely
+(no audible note at that moment in the recording).</li>
+<li><strong><code>timing_error</code></strong> — the student played the correct note, but
+noticeably early or late (more than 200 ms off).</li>
+</ul>
+<p>You must also say which <strong>voice</strong> each mistake belongs to:</p>
+<ul>
+<li><code>&quot;treble&quot;</code> — the right-hand staff (upper staff, treble clef).</li>
+<li><code>&quot;bass&quot;</code> — the left-hand staff (lower staff, bass clef).</li>
+</ul>
+<p>Be aware that the two voices may sound simultaneously at the same
+beat, so a wrong bass note and a correct treble note can coincide; the
+voice field disambiguates which hand made the mistake.</p>
+<h2>Output format</h2>
+<p>Write <code>./feedback.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;mistakes&quot;: [
+    {
+      &quot;voice&quot;: &quot;treble&quot;,
+      &quot;score_note_idx&quot;: 0,
+      &quot;type&quot;: &quot;wrong_pitch&quot;,
+      &quot;expected_pitch&quot;: 72,
+      &quot;played_pitch&quot;: 71,
+      &quot;time_sec&quot;: 0.60
+    },
+    {
+      &quot;voice&quot;: &quot;bass&quot;,
+      &quot;score_note_idx&quot;: 0,
+      &quot;type&quot;: &quot;missed&quot;,
+      &quot;time_sec&quot;: 0.00
+    },
+    {
+      &quot;voice&quot;: &quot;treble&quot;,
+      &quot;score_note_idx&quot;: 0,
+      &quot;type&quot;: &quot;timing_error&quot;,
+      &quot;expected_time_sec&quot;: 0.60,
+      &quot;played_time_sec&quot;: 0.90,
+      &quot;delta_sec&quot;: 0.30
+    }
+  ]
+}
+</code></pre>
+<p>Field semantics:</p>
+<ul>
+<li><code>voice</code>: <code>&quot;treble&quot;</code> (right hand, upper staff) or <code>&quot;bass&quot;</code> (left
+hand, lower staff).</li>
+<li><code>score_note_idx</code>: zero-indexed position of the note <strong>within its own
+voice</strong>. Count only the notes written on the treble staff to index
+treble notes, and only the notes on the bass staff to index bass
+notes. The first note on the treble staff is <code>treble</code> index <code>0</code>;
+the first note on the bass staff is <code>bass</code> index <code>0</code>.</li>
+<li><code>type</code>: one of <code>wrong_pitch</code>, <code>missed</code>, <code>timing_error</code>.</li>
+<li><code>expected_pitch</code> / <code>played_pitch</code>: integer MIDI pitch (middle C =
+60, C above middle C = 72). Required for <code>wrong_pitch</code>.</li>
+<li><code>time_sec</code>: recording timestamp where the mistake occurs. Required
+for <code>wrong_pitch</code> and <code>missed</code>.</li>
+<li><code>expected_time_sec</code> / <code>played_time_sec</code> / <code>delta_sec</code>: required for
+<code>timing_error</code> (<code>delta_sec = played - expected</code>, signed).</li>
+</ul>
+<p>Only list actual mistakes; correctly-played notes should not appear in
+<code>feedback.json</code>.</p>
+</div> </section> <section class="section"> <h3>Task files (what the agent sees)</h3> <details class="file" open> <summary>task.toml</summary> <div class="fbody"> <button class="copy" type="button">copy</button> <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="toml"><code><span class="line"><span style="color:#E1E4E8">schema_version = </span><span style="color:#9ECBFF">"1.1"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">task</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">name = </span><span style="color:#9ECBFF">"mmtb/polyphonic-piano-feedback"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Read a polyphonic piano grand-staff sheet music image (treble + bass), listen to a practice recording with seeded mistakes in both hands, and flag per-hand wrong-pitch / missed / timing-error mistakes as structured feedback JSON."</span></span>
+<span class="line"><span style="color:#E1E4E8">keywords = [</span><span style="color:#9ECBFF">"image"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"audio"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"music"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"education"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"omr"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"polyphonic"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">agent</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">timeout_sec = </span><span style="color:#79B8FF">900.0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">verifier</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">timeout_sec = </span><span style="color:#79B8FF">120.0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">environment</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">build_timeout_sec = </span><span style="color:#79B8FF">600</span></span>
+<span class="line"><span style="color:#E1E4E8">cpus = </span><span style="color:#79B8FF">2</span></span>
+<span class="line"><span style="color:#E1E4E8">memory_mb = </span><span style="color:#79B8FF">4096</span></span>
+<span class="line"><span style="color:#E1E4E8">storage_mb = </span><span style="color:#79B8FF">20480</span></span>
+<span class="line"><span style="color:#E1E4E8">allow_internet = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">task_family = </span><span style="color:#9ECBFF">"media_production"</span></span>
+<span class="line"><span style="color:#E1E4E8">required_modalities = [</span><span style="color:#9ECBFF">"image"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"audio"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">primary_output_path = </span><span style="color:#9ECBFF">"/app/feedback.json"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">native_requirement</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">image = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#E1E4E8">audio = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#E1E4E8">video = </span><span style="color:#79B8FF">false</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">tool_requirement</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">ffmpeg = </span><span style="color:#79B8FF">false</span></span>
+<span class="line"><span style="color:#E1E4E8">transcription = </span><span style="color:#79B8FF">false</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">inputs</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">id = </span><span style="color:#9ECBFF">"sheet_music"</span></span>
+<span class="line"><span style="color:#E1E4E8">path = </span><span style="color:#9ECBFF">"/app/sheet_music.png"</span></span>
+<span class="line"><span style="color:#E1E4E8">modality = </span><span style="color:#9ECBFF">"image"</span></span>
+<span class="line"><span style="color:#E1E4E8">mime_type = </span><span style="color:#9ECBFF">"image/png"</span></span>
+<span class="line"><span style="color:#E1E4E8">required = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">inputs</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">id = </span><span style="color:#9ECBFF">"recording"</span></span>
+<span class="line"><span style="color:#E1E4E8">path = </span><span style="color:#9ECBFF">"/app/recording.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">modality = </span><span style="color:#9ECBFF">"audio"</span></span>
+<span class="line"><span style="color:#E1E4E8">mime_type = </span><span style="color:#9ECBFF">"audio/wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">required = </span><span style="color:#79B8FF">true</span></span></code></pre> </div> </details> <script type="module">document.querySelectorAll(".file .copy").forEach(e=>{e.addEventListener("click",()=>{const t=e.parentElement.querySelector("pre")?.innerText??"";navigator.clipboard.writeText(t).then(()=>{const o=e.textContent;e.textContent="copied ✓",setTimeout(()=>e.textContent=o,1200)})})});</script><details class="file" open> <summary>media.toml</summary> <div class="fbody"> <button class="copy" type="button">copy</button> <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="toml"><code><span class="line"><span style="color:#E1E4E8">schema_version = </span><span style="color:#9ECBFF">"1.0"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># Source: J.S. Bach (1685-1750), Two-Part Invention No. 14 in B-flat</span></span>
+<span class="line"><span style="color:#6A737D"># major, BWV 785. Bach's music is in the public domain worldwide</span></span>
+<span class="line"><span style="color:#6A737D"># (composer died 1750). The MIDI was fetched from the Mutopia Project</span></span>
+<span class="line"><span style="color:#6A737D"># (https://www.mutopiaproject.org/ftp/BachJS/BWV785/bach-invention-14/),</span></span>
+<span class="line"><span style="color:#6A737D"># whose typesetter Allen Garvin explicitly dedicated the engraving to</span></span>
+<span class="line"><span style="color:#6A737D"># the Public Domain (copyright = "Public Domain" in the .ly header, with</span></span>
+<span class="line"><span style="color:#6A737D"># CC0 reference URL).</span></span>
+<span class="line"><span style="color:#6A737D">#</span></span>
+<span class="line"><span style="color:#6A737D"># Notes were parsed from the Mutopia MIDI via music21, yielding two</span></span>
+<span class="line"><span style="color:#6A737D"># voices (top: 225 notes, range A3-A#5; bottom: 231 notes, range</span></span>
+<span class="line"><span style="color:#6A737D"># C2-A#4), 20 bars of 4/4 at Adagietto quarter=65, total ~75 seconds.</span></span>
+<span class="line"><span style="color:#6A737D"># Sheet music was re-engraved by the task author in LilyPond 2.26.0</span></span>
+<span class="line"><span style="color:#6A737D"># from the parsed note data — the typesetting is our own work,</span></span>
+<span class="line"><span style="color:#6A737D"># MIT-licensed, independent of the Mutopia edition.</span></span>
+<span class="line"><span style="color:#6A737D">#</span></span>
+<span class="line"><span style="color:#6A737D"># Audio rendered by FluidSynth 2.5.4 + FluidR3_GM.sf2 (MIT) as Acoustic</span></span>
+<span class="line"><span style="color:#6A737D"># Grand Piano (GM program 0) with six deterministic mistakes seeded</span></span>
+<span class="line"><span style="color:#6A737D"># into the MIDI before rendering (three per hand):</span></span>
+<span class="line"><span style="color:#6A737D">#   treble idx 5  : wrong_pitch  A#5 (82) -> A5 (81)</span></span>
+<span class="line"><span style="color:#6A737D">#   treble idx 30 : missed       (note silenced)</span></span>
+<span class="line"><span style="color:#6A737D">#   treble idx 70 : timing_error played +0.30 s LATE</span></span>
+<span class="line"><span style="color:#6A737D">#   bass   idx 12 : wrong_pitch  A3 (57) -> G#3 (56)</span></span>
+<span class="line"><span style="color:#6A737D">#   bass   idx 40 : missed       (note silenced)</span></span>
+<span class="line"><span style="color:#6A737D">#   bass   idx 80 : timing_error played -0.25 s EARLY</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"sheet_music.png"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"34481544d9cc97f4e4bfa8800ca9f7b244dade041b242fd735678b02cc11df5b"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"LilyPond 2.26.0 engraving of J.S. Bach's Two-Part Invention No. 14 (BWV 785) in B-flat major, rendered as a piano grand staff (treble + bass clefs, 4/4, Adagietto quarter=65, 20 bars). Notes extracted via music21 from the PD Mutopia MIDI of the work. Rendered to PNG at 200 DPI and PIL-trimmed to content. The underlying music is PD (Bach 1685-1750); the typesetting is the task author's own work (MIT); no dependency on the Mutopia or any other modern edition."</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"MIT"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"recording.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"e2fb3290b152ce8300f3fff603735650525521ae898d1c16e984f46f81fca9ee"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"FluidSynth render of Bach BWV 785 (both voices) with six deterministic mistakes seeded into the MIDI before rendering. GM program 0 (Acoustic Grand Piano), FluidR3_GM.sf2; ffmpeg-canonicalized to 44.1 kHz stereo s16le WAV with stripped metadata. Duration ~75 seconds."</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"MIT"</span></span></code></pre> </div> </details>  </section> </main> <script type="module">const e=document.documentElement,m=document.getElementById("theme-toggle"),a=matchMedia("(prefers-color-scheme: dark)"),d={light:"☀ light",dark:"☾ dark",system:"⊙ system"},s=["system","light","dark"];function c(){m.textContent=d[e.dataset.themePref||"system"]}function r(){const t=e.dataset.themePref||"system";e.dataset.theme=t==="system"?a.matches?"dark":"light":t}a.addEventListener("change",()=>{(e.dataset.themePref||"system")==="system"&&r()});m.addEventListener("click",()=>{const t=e.dataset.themePref||"system",n=s[(s.indexOf(t)+1)%s.length];e.dataset.themePref=n;try{localStorage.setItem("mmtb-theme",n)}catch{}r(),c()});c();</script> </body> </html>

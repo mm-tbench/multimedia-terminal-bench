@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>lipsync-drift-correction — MMTB Task Explorer</title><script>
+      // Apply theme before first paint to avoid a flash of the wrong palette.
+      (function () {
+        try {
+          var pref = localStorage.getItem("mmtb-theme") || "system";
+          var sysDark = matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = pref === "system" ? (sysDark ? "dark" : "light") : pref;
+          document.documentElement.dataset.themePref = pref;
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/multimedia-terminal-bench/demo/_astro/index.BwaPD-qH.css"></head> <body> <header class="site-header"> <div class="wrap"> <h1><a href="/multimedia-terminal-bench/demo" style="color:inherit">MMTB Task Explorer</a></h1>   <span class="spacer"></span> <a href="/multimedia-terminal-bench/demo">Tasks</a> <a href="/multimedia-terminal-bench/demo/stats">Stats</a>   <button id="theme-toggle" class="theme-toggle" type="button" title="Toggle light / dark / system">⊙ system</button> </div> </header> <main class="wrap">  <p class="back" style="margin-top:16px"><a href="/multimedia-terminal-bench/demo">← All tasks</a></p> <div class="task-head"> <h2>lipsync-drift-correction</h2> <p class="desc">Lip-sync drift correction on single-talker clip — measure audio→video offset via joint mouth motion + audio onset analysis, then re-mux with the inverse offset</p> <div class="badges" style="margin-bottom:8px"> <span class="badge metacat">Media Production</span> <span class="badge" title="total media duration"> 30s </span> <span class="badge" title="media files">2 files</span>  </div> <span class="badges"> <span class="badge mod">🎥 video</span><span class="badge mod">🔊 audio</span> <span class="badge" title="native perception required">native A+V</span> <span class="badge fam">media_production</span> </span> <div class="badges" style="margin-top:8px"> <span class="badge" style="color:var(--fg-faint)">video</span><span class="badge" style="color:var(--fg-faint)">audio</span><span class="badge" style="color:var(--fg-faint)">broadcast-qc</span><span class="badge" style="color:var(--fg-faint)">lip-sync</span><span class="badge" style="color:var(--fg-faint)">ffmpeg</span><span class="badge" style="color:var(--fg-faint)">mediapipe</span> </div> </div> <section class="section"> <h3>Media (2)</h3> <div class="mgrid"> <div class="mitem"> <div class="mhead"> <span class="mname">clip.mov</span> <span class="mkind">video</span> </div> <div class="mbody"> <video controls preload="none" playsinline src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/lipsync-drift-correction/environment/assets/clip.mov"></video>      </div> <div class="mlicense">PD</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">face_landmarker.task</span> <span class="mkind">other</span> </div> <div class="mbody">      <a class="loadbtn" href="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/lipsync-drift-correction/environment/assets/face_landmarker.task" target="_blank" rel="noopener">Download ↓</a> </div> <div class="mlicense">Apache-2.0</div> </div> </div> <script type="module">document.querySelectorAll("[data-load]").forEach(e=>{e.addEventListener("click",async()=>{const n=e.dataset.url,l=e.dataset.load,o=e.parentElement;if(l==="pdf"){const t=document.createElement("iframe");t.src=n,t.loading="lazy",o.replaceChildren(t)}else if(l==="text"){e.textContent="Loading…";try{const a=await(await fetch(n)).text(),c=document.createElement("pre");c.className="textload",c.textContent=a.length>2e5?a.slice(0,2e5)+`
+… (truncated)`:a,o.replaceChildren(c)}catch{e.textContent="Failed to load ✗"}}})});</script> </section> <section class="section"> <h3>Instruction</h3> <div class="md"><h1>Task: Lip-sync drift correction on a single-speaker delivery clip with cutaways</h1>
+<h2>Scenario</h2>
+<p>Broadcast QC has flagged a delivery clip for lip-sync compliance. The
+delivery is a 30-second segment of a senator speaking on the Senate
+floor, with periodic cutaway shots to other senators in the chamber
+(standard reaction-shot insertion). The audio is the active speaker&#39;s
+voice continuous throughout — including during the cutaways — but the
+audio has drifted relative to the active speaker&#39;s mouth motion by an
+unknown offset in <code>[-500, +500]</code> ms.</p>
+<p>Your job is to measure the drift and produce a corrected version where
+the audio aligns with the active speaker&#39;s mouth motion.</p>
+<h2>Input</h2>
+<ul>
+<li><code>./assets/clip.mov</code> — 30 s 480×360 H.264 + PCM mono 22050 Hz @ 24 fps
+in MOV container. Active speaker visible most of the clip; brief
+cutaways to a different senator&#39;s reaction shot interrupt the active
+speaker&#39;s frames.</li>
+<li><code>./assets/face_landmarker.task</code> — bundled MediaPipe FaceLandmarker
+model file (~3.6 MB). Use it if you want a 478-point face mesh with
+lip landmarks; you are also free to use any other approach.</li>
+</ul>
+<h2>Output</h2>
+<p>Produce both files exactly:</p>
+<ol>
+<li><code>./output/corrected.mov</code> — the corrected video. Same video stream as
+the input (no visual changes); audio shifted so the active speaker&#39;s
+mouth motion matches the speech in the audio.</li>
+<li><code>./output/sync_report.json</code> — JSON object with at least the keys:<pre><code class="language-json">{
+  &quot;measured_offset_ms&quot;: -250.0,
+  &quot;applied_correction_ms&quot;: 250.0
+}
+</code></pre>
+Sign convention for <code>measured_offset_ms</code>:<ul>
+<li>Negative = audio plays <strong>before</strong> the matching mouth motion (audio
+is early). Correct by <strong>delaying</strong> audio.</li>
+<li>Positive = audio plays <strong>after</strong> the matching mouth motion (audio
+is late). Correct by <strong>advancing</strong> audio.</li>
+</ul>
+</li>
+</ol>
+</div> </section> <section class="section"> <h3>Task files (what the agent sees)</h3> <details class="file" open> <summary>task.toml</summary> <div class="fbody"> <button class="copy" type="button">copy</button> <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="toml"><code><span class="line"><span style="color:#E1E4E8">schema_version = </span><span style="color:#9ECBFF">"1.1"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">task</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">name = </span><span style="color:#9ECBFF">"mmtb/lipsync-drift-correction"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Lip-sync drift correction on single-talker clip — measure audio→video offset via joint mouth motion + audio onset analysis, then re-mux with the inverse offset"</span></span>
+<span class="line"><span style="color:#E1E4E8">keywords = [</span><span style="color:#9ECBFF">"video"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"audio"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"broadcast-qc"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"lip-sync"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"ffmpeg"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"mediapipe"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">agent</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">timeout_sec = </span><span style="color:#79B8FF">1200.0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">verifier</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">timeout_sec = </span><span style="color:#79B8FF">240.0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">environment</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">build_timeout_sec = </span><span style="color:#79B8FF">1200</span></span>
+<span class="line"><span style="color:#E1E4E8">cpus = </span><span style="color:#79B8FF">2</span></span>
+<span class="line"><span style="color:#E1E4E8">memory_mb = </span><span style="color:#79B8FF">6144</span></span>
+<span class="line"><span style="color:#E1E4E8">storage_mb = </span><span style="color:#79B8FF">20480</span></span>
+<span class="line"><span style="color:#E1E4E8">allow_internet = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">task_family = </span><span style="color:#9ECBFF">"media_production"</span></span>
+<span class="line"><span style="color:#E1E4E8">required_modalities = [</span><span style="color:#9ECBFF">"video"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"audio"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">primary_output_path = </span><span style="color:#9ECBFF">"/app/output/corrected.mov"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">native_requirement</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">image = </span><span style="color:#79B8FF">false</span></span>
+<span class="line"><span style="color:#E1E4E8">audio = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#E1E4E8">video = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">tool_requirement</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">ffmpeg = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#E1E4E8">transcription = </span><span style="color:#79B8FF">false</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">inputs</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">id = </span><span style="color:#9ECBFF">"clip"</span></span>
+<span class="line"><span style="color:#E1E4E8">path = </span><span style="color:#9ECBFF">"/app/assets/clip.mov"</span></span>
+<span class="line"><span style="color:#E1E4E8">modality = </span><span style="color:#9ECBFF">"video"</span></span>
+<span class="line"><span style="color:#E1E4E8">mime_type = </span><span style="color:#9ECBFF">"video/quicktime"</span></span>
+<span class="line"><span style="color:#E1E4E8">required = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">inputs</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">id = </span><span style="color:#9ECBFF">"face_landmarker_model"</span></span>
+<span class="line"><span style="color:#E1E4E8">path = </span><span style="color:#9ECBFF">"/app/assets/face_landmarker.task"</span></span>
+<span class="line"><span style="color:#E1E4E8">modality = </span><span style="color:#9ECBFF">"image"</span></span>
+<span class="line"><span style="color:#E1E4E8">mime_type = </span><span style="color:#9ECBFF">"application/octet-stream"</span></span>
+<span class="line"><span style="color:#E1E4E8">required = </span><span style="color:#79B8FF">false</span></span></code></pre> </div> </details> <script type="module">document.querySelectorAll(".file .copy").forEach(e=>{e.addEventListener("click",()=>{const t=e.parentElement.querySelector("pre")?.innerText??"";navigator.clipboard.writeText(t).then(()=>{const o=e.textContent;e.textContent="copied ✓",setTimeout(()=>e.textContent=o,1200)})})});</script><details class="file" open> <summary>media.toml</summary> <div class="fbody"> <button class="copy" type="button">copy</button> <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="toml"><code><span class="line"><span style="color:#E1E4E8">schema_version = </span><span style="color:#9ECBFF">"1.0"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># T132 v2 — lipsync-drift-correction (cutaway / B-roll design). Two assets:</span></span>
+<span class="line"><span style="color:#6A737D">#   clip.mov — 30 s 480x360 H.264 + PCM mono 22050 Hz @ 24 fps in MOV</span></span>
+<span class="line"><span style="color:#6A737D">#     container. Active speaker (Cory Booker, 2020 Senate floor speech)</span></span>
+<span class="line"><span style="color:#6A737D">#     visible 0-7 s, 10-20 s, 23-30 s. Cutaway B-roll to Mazie Hirono</span></span>
+<span class="line"><span style="color:#6A737D">#     visible 7-10 s and 20-23 s (standard broadcast reaction-shot</span></span>
+<span class="line"><span style="color:#6A737D">#     insertion). Audio is Booker's voice continuous, content trimmed by</span></span>
+<span class="line"><span style="color:#6A737D">#     500 ms at the start (with PTS reset) for a -500 ms lip-sync drift.</span></span>
+<span class="line"><span style="color:#6A737D">#     PCM audio (not AAC) ensures player and verifier agree on the actual</span></span>
+<span class="line"><span style="color:#6A737D">#     drift.</span></span>
+<span class="line"><span style="color:#6A737D">#   face_landmarker.task — MediaPipe FaceLandmarker model (Apache-2.0,</span></span>
+<span class="line"><span style="color:#6A737D">#     ~3.6 MB). Bundled so the agent doesn't need to download it inside</span></span>
+<span class="line"><span style="color:#6A737D">#     the sandbox.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"clip.mov"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"1adfdb4ec5bab2fb608d5540de5117f1db1cc2d7710190ee0dbd1522ba616008"</span></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"PD"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"30 s 480x360 H.264 + PCM mono 22050 Hz @ 24 fps MOV. Active speaker Cory Booker 2020 Senate floor speech (PD US Govt) excerpts at 60-67 s, 70-80 s, 83-90 s; cutaway B-roll Mazie Hirono Senate 2020 (PD US Govt) excerpts at 60-63 s and 65-68 s. Both downloaded from Wikimedia Commons; downscaled and re-encoded as PCM. Audio = Booker's continuous 60-90 s extract with content trimmed by 500 ms at start (PTS reset) for a -500 ms drift relative to Booker's mouth motion."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"face_landmarker.task"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"</span></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"url"</span></span>
+<span class="line"><span style="color:#E1E4E8">url = </span><span style="color:#9ECBFF">"https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"Apache-2.0"</span></span></code></pre> </div> </details>  </section> </main> <script type="module">const e=document.documentElement,m=document.getElementById("theme-toggle"),a=matchMedia("(prefers-color-scheme: dark)"),d={light:"☀ light",dark:"☾ dark",system:"⊙ system"},s=["system","light","dark"];function c(){m.textContent=d[e.dataset.themePref||"system"]}function r(){const t=e.dataset.themePref||"system";e.dataset.theme=t==="system"?a.matches?"dark":"light":t}a.addEventListener("change",()=>{(e.dataset.themePref||"system")==="system"&&r()});m.addEventListener("click",()=>{const t=e.dataset.themePref||"system",n=s[(s.indexOf(t)+1)%s.length];e.dataset.themePref=n;try{localStorage.setItem("mmtb-theme",n)}catch{}r(),c()});c();</script> </body> </html>

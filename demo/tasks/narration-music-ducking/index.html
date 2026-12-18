@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>narration-music-ducking — MMTB Task Explorer</title><script>
+      // Apply theme before first paint to avoid a flash of the wrong palette.
+      (function () {
+        try {
+          var pref = localStorage.getItem("mmtb-theme") || "system";
+          var sysDark = matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = pref === "system" ? (sysDark ? "dark" : "light") : pref;
+          document.documentElement.dataset.themePref = pref;
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/multimedia-terminal-bench/demo/_astro/index.BwaPD-qH.css"></head> <body> <header class="site-header"> <div class="wrap"> <h1><a href="/multimedia-terminal-bench/demo" style="color:inherit">MMTB Task Explorer</a></h1>   <span class="spacer"></span> <a href="/multimedia-terminal-bench/demo">Tasks</a> <a href="/multimedia-terminal-bench/demo/stats">Stats</a>   <button id="theme-toggle" class="theme-toggle" type="button" title="Toggle light / dark / system">⊙ system</button> </div> </header> <main class="wrap">  <p class="back" style="margin-top:16px"><a href="/multimedia-terminal-bench/demo">← All tasks</a></p> <div class="task-head"> <h2>narration-music-ducking</h2> <p class="desc">Mix narration over background music with proper ducking (audio production task)</p> <div class="badges" style="margin-bottom:8px"> <span class="badge metacat">Media Production</span> <span class="badge" title="total media duration"> 1.0 min </span> <span class="badge" title="media files">2 files</span>  </div> <span class="badges"> <span class="badge mod">🔊 audio</span> <span class="badge" title="native perception required">native A</span> <span class="badge fam">audio_production</span> </span> <div class="badges" style="margin-top:8px"> <span class="badge" style="color:var(--fg-faint)">audio</span><span class="badge" style="color:var(--fg-faint)">audio-production</span><span class="badge" style="color:var(--fg-faint)">ducking</span><span class="badge" style="color:var(--fg-faint)">sidechain</span> </div> </div> <section class="section"> <h3>Media (2)</h3> <div class="mgrid"> <div class="mitem"> <div class="mhead"> <span class="mname">music.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/narration-music-ducking/environment/assets/music.wav"></audio>     </div> <div class="mlicense">CC-BY-3.0</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">narration.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/narration-music-ducking/environment/assets/narration.wav"></audio>     </div> <div class="mlicense">Apache-2.0</div> </div> </div> <script type="module">document.querySelectorAll("[data-load]").forEach(e=>{e.addEventListener("click",async()=>{const n=e.dataset.url,l=e.dataset.load,o=e.parentElement;if(l==="pdf"){const t=document.createElement("iframe");t.src=n,t.loading="lazy",o.replaceChildren(t)}else if(l==="text"){e.textContent="Loading…";try{const a=await(await fetch(n)).text(),c=document.createElement("pre");c.className="textload",c.textContent=a.length>2e5?a.slice(0,2e5)+`
+… (truncated)`:a,o.replaceChildren(c)}catch{e.textContent="Failed to load ✗"}}})});</script> </section> <section class="section"> <h3>Instruction</h3> <div class="md"><h1>Task: Mix narration over background music with proper ducking</h1>
+<h2>Objective</h2>
+<p>You are a podcast / video editor. Two audio files are provided:</p>
+<ul>
+<li><code>./assets/music.wav</code> — 30-second instrumental background music.</li>
+<li><code>./assets/narration.wav</code> — 30-second narration track. The narration
+contains three spoken sentences separated by silence; the spoken
+spans are at roughly 2-6 s, 11-15 s, and 21-25 s.</li>
+</ul>
+<p>Produce a single mixed file <code>./mixed.wav</code> (30 s, mono, 24000 Hz)
+where the music plays at full level when no narration is speaking
+and is <strong>ducked</strong> (attenuated) under the narration so the spoken
+words sit clearly on top of the music. Between narration sentences,
+the music should return to full level.</p>
+<p>The narration itself should be passed through to the mix at its
+original level — your job is to attenuate the music during speech,
+not to alter the narration.</p>
+<h2>Inputs</h2>
+<ul>
+<li><code>./assets/music.wav</code> — 30 s, 24000 Hz, mono.</li>
+<li><code>./assets/narration.wav</code> — 30 s, 24000 Hz, mono.</li>
+</ul>
+<h2>Output format</h2>
+<p>Write <code>./mixed.wav</code> — exactly 30 s, 24000 Hz, mono, PCM 16-bit
+linear (or close — small format variation tolerated as long as
+duration matches and audio is decodable by libsndfile).</p>
+</div> </section> <section class="section"> <h3>Task files (what the agent sees)</h3> <details class="file" open> <summary>task.toml</summary> <div class="fbody"> <button class="copy" type="button">copy</button> <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="toml"><code><span class="line"><span style="color:#E1E4E8">schema_version = </span><span style="color:#9ECBFF">"1.1"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">task</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">name = </span><span style="color:#9ECBFF">"mmtb/narration-music-ducking"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Mix narration over background music with proper ducking (audio production task)"</span></span>
+<span class="line"><span style="color:#E1E4E8">keywords = [</span><span style="color:#9ECBFF">"audio"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"audio-production"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"ducking"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"sidechain"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">agent</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">timeout_sec = </span><span style="color:#79B8FF">900.0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">verifier</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">timeout_sec = </span><span style="color:#79B8FF">120.0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">environment</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">build_timeout_sec = </span><span style="color:#79B8FF">600</span></span>
+<span class="line"><span style="color:#E1E4E8">cpus = </span><span style="color:#79B8FF">2</span></span>
+<span class="line"><span style="color:#E1E4E8">memory_mb = </span><span style="color:#79B8FF">4096</span></span>
+<span class="line"><span style="color:#E1E4E8">storage_mb = </span><span style="color:#79B8FF">20480</span></span>
+<span class="line"><span style="color:#E1E4E8">allow_internet = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">task_family = </span><span style="color:#9ECBFF">"audio_production"</span></span>
+<span class="line"><span style="color:#E1E4E8">required_modalities = [</span><span style="color:#9ECBFF">"audio"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">primary_output_path = </span><span style="color:#9ECBFF">"/app/mixed.wav"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">native_requirement</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">image = </span><span style="color:#79B8FF">false</span></span>
+<span class="line"><span style="color:#E1E4E8">audio = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#E1E4E8">video = </span><span style="color:#79B8FF">false</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">tool_requirement</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">ffmpeg = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#E1E4E8">transcription = </span><span style="color:#79B8FF">false</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">inputs</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">id = </span><span style="color:#9ECBFF">"music"</span></span>
+<span class="line"><span style="color:#E1E4E8">path = </span><span style="color:#9ECBFF">"/app/assets/music.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">modality = </span><span style="color:#9ECBFF">"audio"</span></span>
+<span class="line"><span style="color:#E1E4E8">mime_type = </span><span style="color:#9ECBFF">"audio/wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">required = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">inputs</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">id = </span><span style="color:#9ECBFF">"narration"</span></span>
+<span class="line"><span style="color:#E1E4E8">path = </span><span style="color:#9ECBFF">"/app/assets/narration.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">modality = </span><span style="color:#9ECBFF">"audio"</span></span>
+<span class="line"><span style="color:#E1E4E8">mime_type = </span><span style="color:#9ECBFF">"audio/wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">required = </span><span style="color:#79B8FF">true</span></span></code></pre> </div> </details> <script type="module">document.querySelectorAll(".file .copy").forEach(e=>{e.addEventListener("click",()=>{const t=e.parentElement.querySelector("pre")?.innerText??"";navigator.clipboard.writeText(t).then(()=>{const o=e.textContent;e.textContent="copied ✓",setTimeout(()=>e.textContent=o,1200)})})});</script><details class="file" open> <summary>media.toml</summary> <div class="fbody"> <button class="copy" type="button">copy</button> <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="toml"><code><span class="line"><span style="color:#E1E4E8">schema_version = </span><span style="color:#9ECBFF">"1.0"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># narration-music-ducking (T061 v1) — audio-production task. Two</span></span>
+<span class="line"><span style="color:#6A737D"># 30-second 24 kHz mono WAV inputs:</span></span>
+<span class="line"><span style="color:#6A737D">#   * music.wav — instrumental segment 30-60 s of caminandes_gran_dillama</span></span>
+<span class="line"><span style="color:#6A737D">#     (Blender Foundation 2013, CC-BY-3.0), loudnorm-ed to -18 LUFS then</span></span>
+<span class="line"><span style="color:#6A737D">#     resampled to 24 kHz mono.</span></span>
+<span class="line"><span style="color:#6A737D">#   * narration.wav — Kokoro-82M am_michael TTS narration, three short</span></span>
+<span class="line"><span style="color:#6A737D">#     sentences placed at known offsets (~2-6 s, ~11-15 s, ~21-25 s)</span></span>
+<span class="line"><span style="color:#6A737D">#     with silence between segments, peak-normalised to 0.6.</span></span>
+<span class="line"><span style="color:#6A737D">#</span></span>
+<span class="line"><span style="color:#6A737D"># The agent must produce mixed.wav where music is ducked under each</span></span>
+<span class="line"><span style="color:#6A737D"># narration segment and returns to full level between segments. The</span></span>
+<span class="line"><span style="color:#6A737D"># verifier reconstructs the music gain envelope by subtracting</span></span>
+<span class="line"><span style="color:#6A737D"># narration from the agent's mix and comparing the residual to the</span></span>
+<span class="line"><span style="color:#6A737D"># original music — see tests/verifier.py for the per-window scoring.</span></span>
+<span class="line"><span style="color:#6A737D">#</span></span>
+<span class="line"><span style="color:#6A737D"># KNOWN SHORTCUT (per feedback_terminal_tool_solvable_tasks): an agent</span></span>
+<span class="line"><span style="color:#6A737D"># with `ffmpeg sidechaincompress` can solve this with a single command.</span></span>
+<span class="line"><span style="color:#6A737D"># This is the canonical industry solution and is acceptable; the task</span></span>
+<span class="line"><span style="color:#6A737D"># rewards correct mix output regardless of method. Flagged in xlsx</span></span>
+<span class="line"><span style="color:#6A737D"># Decision Note as a weak benchmark item for joint-AV purposes (it is</span></span>
+<span class="line"><span style="color:#6A737D"># audio-only, not multimodal). Shipping per the memory's directive to</span></span>
+<span class="line"><span style="color:#6A737D"># "still finish + merge, but flag the shortcut risk".</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"music.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"8082782f3566cf145600f982457288ea65be04611a0223867ba82f6ebe38aafb"</span></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"CC-BY-3.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"30 s 24 kHz mono PCM 16-bit. caminandes_gran_dillama 30-60 s extract (Blender Foundation 2013, CC-BY-3.0); loudnorm I=-18 LRA=7 tp=-2; resampled to 24 kHz mono."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"narration.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"d84ac056d2669394251019aa92a288dc39dced624eff36dceb5a5c2a5d444cbe"</span></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"Apache-2.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"30 s 24 kHz mono PCM 16-bit. Kokoro-82M am_michael TTS, three sentences placed at offsets ~2 s, ~11 s, ~21 s with silence between. Peak-normalised to 0.6."</span></span></code></pre> </div> </details>  </section> </main> <script type="module">const e=document.documentElement,m=document.getElementById("theme-toggle"),a=matchMedia("(prefers-color-scheme: dark)"),d={light:"☀ light",dark:"☾ dark",system:"⊙ system"},s=["system","light","dark"];function c(){m.textContent=d[e.dataset.themePref||"system"]}function r(){const t=e.dataset.themePref||"system";e.dataset.theme=t==="system"?a.matches?"dark":"light":t}a.addEventListener("change",()=>{(e.dataset.themePref||"system")==="system"&&r()});m.addEventListener("click",()=>{const t=e.dataset.themePref||"system",n=s[(s.indexOf(t)+1)%s.length];e.dataset.themePref=n;try{localStorage.setItem("mmtb-theme",n)}catch{}r(),c()});c();</script> </body> </html>

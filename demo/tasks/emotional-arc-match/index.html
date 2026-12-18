@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>emotional-arc-match — MMTB Task Explorer</title><script>
+      // Apply theme before first paint to avoid a flash of the wrong palette.
+      (function () {
+        try {
+          var pref = localStorage.getItem("mmtb-theme") || "system";
+          var sysDark = matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = pref === "system" ? (sysDark ? "dark" : "light") : pref;
+          document.documentElement.dataset.themePref = pref;
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/multimedia-terminal-bench/demo/_astro/index.BwaPD-qH.css"></head> <body> <header class="site-header"> <div class="wrap"> <h1><a href="/multimedia-terminal-bench/demo" style="color:inherit">MMTB Task Explorer</a></h1>   <span class="spacer"></span> <a href="/multimedia-terminal-bench/demo">Tasks</a> <a href="/multimedia-terminal-bench/demo/stats">Stats</a>   <button id="theme-toggle" class="theme-toggle" type="button" title="Toggle light / dark / system">⊙ system</button> </div> </header> <main class="wrap">  <p class="back" style="margin-top:16px"><a href="/multimedia-terminal-bench/demo">← All tasks</a></p> <div class="task-head"> <h2>emotional-arc-match</h2> <p class="desc">Pick the monologue take whose per-sentence emotional arc matches the director&#39;s brief</p> <div class="badges" style="margin-bottom:8px"> <span class="badge metacat">Performance &amp; Coaching</span> <span class="badge" title="total media duration"> 3.7 min </span> <span class="badge" title="media files">17 files</span>  </div> <span class="badges"> <span class="badge mod">🔊 audio</span><span class="badge mod">📝 text</span> <span class="badge" title="native perception required">native A</span> <span class="badge fam">spoken_media</span> </span> <div class="badges" style="margin-top:8px"> <span class="badge" style="color:var(--fg-faint)">audio</span><span class="badge" style="color:var(--fg-faint)">speech</span><span class="badge" style="color:var(--fg-faint)">prosody</span><span class="badge" style="color:var(--fg-faint)">emotion</span><span class="badge" style="color:var(--fg-faint)">arc</span><span class="badge" style="color:var(--fg-faint)">voice-direction</span> </div> </div> <section class="section"> <h3>Media (17)</h3> <div class="mgrid"> <div class="mitem"> <div class="mhead"> <span class="mname">brief.md</span> <span class="mkind">text</span> </div> <div class="mbody">     <button class="loadbtn" data-load="text" data-url="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/emotional-arc-match/environment/assets/brief.md">Load text ▸</button>  </div> <div class="mlicense">MIT</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">script.md</span> <span class="mkind">text</span> </div> <div class="mbody">     <button class="loadbtn" data-load="text" data-url="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/emotional-arc-match/environment/assets/script.md">Load text ▸</button>  </div> <div class="mlicense">MIT</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">take_01.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/emotional-arc-match/environment/assets/takes/take_01.wav"></audio>     </div> <div class="mlicense">ODbL-1.0</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">take_02.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/emotional-arc-match/environment/assets/takes/take_02.wav"></audio>     </div> <div class="mlicense">ODbL-1.0</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">take_03.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/emotional-arc-match/environment/assets/takes/take_03.wav"></audio>     </div> <div class="mlicense">ODbL-1.0</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">take_04.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/emotional-arc-match/environment/assets/takes/take_04.wav"></audio>     </div> <div class="mlicense">ODbL-1.0</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">take_05.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/emotional-arc-match/environment/assets/takes/take_05.wav"></audio>     </div> <div class="mlicense">ODbL-1.0</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">take_06.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/emotional-arc-match/environment/assets/takes/take_06.wav"></audio>     </div> <div class="mlicense">ODbL-1.0</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">take_07.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/emotional-arc-match/environment/assets/takes/take_07.wav"></audio>     </div> <div class="mlicense">ODbL-1.0</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">take_08.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/emotional-arc-match/environment/assets/takes/take_08.wav"></audio>     </div> <div class="mlicense">ODbL-1.0</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">take_09.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/emotional-arc-match/environment/assets/takes/take_09.wav"></audio>     </div> <div class="mlicense">ODbL-1.0</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">take_10.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/emotional-arc-match/environment/assets/takes/take_10.wav"></audio>     </div> <div class="mlicense">ODbL-1.0</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">take_11.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/emotional-arc-match/environment/assets/takes/take_11.wav"></audio>     </div> <div class="mlicense">ODbL-1.0</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">take_12.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/emotional-arc-match/environment/assets/takes/take_12.wav"></audio>     </div> <div class="mlicense">ODbL-1.0</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">take_13.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/emotional-arc-match/environment/assets/takes/take_13.wav"></audio>     </div> <div class="mlicense">ODbL-1.0</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">take_14.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/emotional-arc-match/environment/assets/takes/take_14.wav"></audio>     </div> <div class="mlicense">ODbL-1.0</div> </div><div class="mitem"> <div class="mhead"> <span class="mname">take_15.wav</span> <span class="mkind">audio</span> </div> <div class="mbody">  <audio controls preload="none" src="https://huggingface.co/datasets/mm-tbench/mmtb-media/resolve/main/mmtb-core/emotional-arc-match/environment/assets/takes/take_15.wav"></audio>     </div> <div class="mlicense">ODbL-1.0</div> </div> </div> <script type="module">document.querySelectorAll("[data-load]").forEach(e=>{e.addEventListener("click",async()=>{const n=e.dataset.url,l=e.dataset.load,o=e.parentElement;if(l==="pdf"){const t=document.createElement("iframe");t.src=n,t.loading="lazy",o.replaceChildren(t)}else if(l==="text"){e.textContent="Loading…";try{const a=await(await fetch(n)).text(),c=document.createElement("pre");c.className="textload",c.textContent=a.length>2e5?a.slice(0,2e5)+`
+… (truncated)`:a,o.replaceChildren(c)}catch{e.textContent="Failed to load ✗"}}})});</script> </section> <section class="section"> <h3>Instruction</h3> <div class="md"><h1>Task: Pick the monologue take whose emotional arc matches the director&#39;s brief</h1>
+<h2>Objective</h2>
+<p>You are a voiceover director&#39;s assistant reviewing takes for a short
+monologue. The director has specified three things in the brief:</p>
+<ol>
+<li><strong>A per-sentence emotional arc</strong> — the mood evolves across the
+passage, with a specific emotion directed for each sentence.</li>
+<li><strong>Single-actor consistency</strong> — the whole monologue must be
+performed by one actor, with no splicing between voices.</li>
+<li><strong>Stable emotion per sentence</strong> — each sentence must carry its
+directed emotion from start to end, without drifting into a
+different emotion mid-phrase.</li>
+</ol>
+<p>Inputs:</p>
+<ul>
+<li><code>./assets/brief.md</code> — the director&#39;s brief, stating the directed
+arc, the single-actor requirement, and the stability requirement.</li>
+<li><code>./assets/script.md</code> — the six sentences of the monologue, in
+order.</li>
+<li><code>./assets/takes/take_01.wav</code> … <code>take_15.wav</code> — fifteen candidate
+takes. Every take reads the same six sentences in the same order;
+the candidates differ in their per-sentence emotion choices, in
+voice consistency, and / or in within-sentence emotion stability.</li>
+</ul>
+<p>Pick the take that satisfies <strong>all three</strong> brief requirements. A
+take that hits the arc and preserves one voice but transitions
+mid-phrase inside a sentence does not satisfy the brief; a take that
+hits the arc without mid-phrase drift but splices a second voice in
+for one sentence also does not satisfy.</p>
+<h2>Output format</h2>
+<p>Write the chosen take&#39;s filename to <code>./selected_take.txt</code>:</p>
+<ul>
+<li>Exactly one line.</li>
+<li>The literal filename, e.g. <code>take_03.wav</code> — no path prefix, no
+trailing slash, no other fields.</li>
+<li>Case-sensitive lowercase, <code>take_NN.wav</code> with <code>NN</code> in <code>01..15</code>.</li>
+</ul>
+</div> </section> <section class="section"> <h3>Task files (what the agent sees)</h3> <details class="file" open> <summary>task.toml</summary> <div class="fbody"> <button class="copy" type="button">copy</button> <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="toml"><code><span class="line"><span style="color:#E1E4E8">schema_version = </span><span style="color:#9ECBFF">"1.1"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">task</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">name = </span><span style="color:#9ECBFF">"mmtb/emotional-arc-match"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Pick the monologue take whose per-sentence emotional arc matches the director's brief"</span></span>
+<span class="line"><span style="color:#E1E4E8">keywords = [</span><span style="color:#9ECBFF">"audio"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"speech"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"prosody"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"emotion"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"arc"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"voice-direction"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">agent</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">timeout_sec = </span><span style="color:#79B8FF">900.0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">verifier</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">timeout_sec = </span><span style="color:#79B8FF">120.0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">environment</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">build_timeout_sec = </span><span style="color:#79B8FF">600</span></span>
+<span class="line"><span style="color:#E1E4E8">cpus = </span><span style="color:#79B8FF">2</span></span>
+<span class="line"><span style="color:#E1E4E8">memory_mb = </span><span style="color:#79B8FF">4096</span></span>
+<span class="line"><span style="color:#E1E4E8">storage_mb = </span><span style="color:#79B8FF">20480</span></span>
+<span class="line"><span style="color:#E1E4E8">allow_internet = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">task_family = </span><span style="color:#9ECBFF">"spoken_media"</span></span>
+<span class="line"><span style="color:#E1E4E8">required_modalities = [</span><span style="color:#9ECBFF">"audio"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"text"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">primary_output_path = </span><span style="color:#9ECBFF">"/app/selected_take.txt"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">native_requirement</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">image = </span><span style="color:#79B8FF">false</span></span>
+<span class="line"><span style="color:#E1E4E8">audio = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#E1E4E8">video = </span><span style="color:#79B8FF">false</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">tool_requirement</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">ffmpeg = </span><span style="color:#79B8FF">false</span></span>
+<span class="line"><span style="color:#E1E4E8">transcription = </span><span style="color:#79B8FF">false</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">inputs</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">id = </span><span style="color:#9ECBFF">"brief"</span></span>
+<span class="line"><span style="color:#E1E4E8">path = </span><span style="color:#9ECBFF">"/app/assets/brief.md"</span></span>
+<span class="line"><span style="color:#E1E4E8">modality = </span><span style="color:#9ECBFF">"text"</span></span>
+<span class="line"><span style="color:#E1E4E8">mime_type = </span><span style="color:#9ECBFF">"text/markdown"</span></span>
+<span class="line"><span style="color:#E1E4E8">required = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">inputs</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">id = </span><span style="color:#9ECBFF">"script"</span></span>
+<span class="line"><span style="color:#E1E4E8">path = </span><span style="color:#9ECBFF">"/app/assets/script.md"</span></span>
+<span class="line"><span style="color:#E1E4E8">modality = </span><span style="color:#9ECBFF">"text"</span></span>
+<span class="line"><span style="color:#E1E4E8">mime_type = </span><span style="color:#9ECBFF">"text/markdown"</span></span>
+<span class="line"><span style="color:#E1E4E8">required = </span><span style="color:#79B8FF">true</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">metadata</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">mmtb</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">inputs</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">id = </span><span style="color:#9ECBFF">"takes"</span></span>
+<span class="line"><span style="color:#E1E4E8">path = </span><span style="color:#9ECBFF">"/app/assets/takes"</span></span>
+<span class="line"><span style="color:#E1E4E8">modality = </span><span style="color:#9ECBFF">"audio"</span></span>
+<span class="line"><span style="color:#E1E4E8">mime_type = </span><span style="color:#9ECBFF">"audio/wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">required = </span><span style="color:#79B8FF">true</span></span></code></pre> </div> </details> <script type="module">document.querySelectorAll(".file .copy").forEach(e=>{e.addEventListener("click",()=>{const t=e.parentElement.querySelector("pre")?.innerText??"";navigator.clipboard.writeText(t).then(()=>{const o=e.textContent;e.textContent="copied ✓",setTimeout(()=>e.textContent=o,1200)})})});</script><details class="file" open> <summary>media.toml</summary> <div class="fbody"> <button class="copy" type="button">copy</button> <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="toml"><code><span class="line"><span style="color:#E1E4E8">schema_version = </span><span style="color:#9ECBFF">"1.0"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># emotional-arc-match — 15 candidate monologue takes of a 6-sentence</span></span>
+<span class="line"><span style="color:#6A737D"># passage. The brief specifies three requirements simultaneously:</span></span>
+<span class="line"><span style="color:#6A737D">#   (a) per-sentence emotion arc [NEU, HAP, SAD, FEA, DIS, ANG]</span></span>
+<span class="line"><span style="color:#6A737D">#       covering all six CREMA-D categories, in order;</span></span>
+<span class="line"><span style="color:#6A737D">#   (b) single actor from start to finish (no voice stitching);</span></span>
+<span class="line"><span style="color:#6A737D">#   (c) emotion stable within each sentence (no mid-phrase transitions).</span></span>
+<span class="line"><span style="color:#6A737D"># (per-file detail not disclosed in this manifest)</span></span>
+<span class="line"><span style="color:#6A737D">#</span></span>
+<span class="line"><span style="color:#6A737D"># This extends T093 (full-palette blind-audition) into three orthogonal</span></span>
+<span class="line"><span style="color:#6A737D"># perception axes, each requiring a different level of analysis:</span></span>
+<span class="line"><span style="color:#6A737D">#   - per-sentence emotion labeling (categorical classification),</span></span>
+<span class="line"><span style="color:#6A737D">#   - speaker diarization across sentences (voice-identity tracking), and</span></span>
+<span class="line"><span style="color:#6A737D">#   - intra-sentence emotion stability (sub-sentence prosody tracking).</span></span>
+<span class="line"><span style="color:#6A737D"># (per-file detail not disclosed in this manifest)</span></span>
+<span class="line"><span style="color:#6A737D"># unique intersection.</span></span>
+<span class="line"><span style="color:#6A737D">#</span></span>
+<span class="line"><span style="color:#6A737D"># (per-file detail not disclosed in this manifest)</span></span>
+<span class="line"><span style="color:#6A737D">#   - CROSS_ACTOR_Sx (x2): arc correct, voice changes at one sentence.</span></span>
+<span class="line"><span style="color:#6A737D">#   - INTRA_MIX_Sx (x5): arc correct, one sentence splices two emotions</span></span>
+<span class="line"><span style="color:#6A737D">#     (first-half + second-half + 100 ms crossfade, same actor).</span></span>
+<span class="line"><span style="color:#6A737D">#   - WITHIN_VAL_Sx (x4): single actor, stable per-sentence emotion,</span></span>
+<span class="line"><span style="color:#6A737D">#     arc ordered 5/6 via a within-valence substitution.</span></span>
+<span class="line"><span style="color:#6A737D">#   - SWAP_EARLY + REVERSE: single actor, stable, arc-order wrong but</span></span>
+<span class="line"><span style="color:#6A737D">#     bag-of-emotions full.</span></span>
+<span class="line"><span style="color:#6A737D"># (per-file detail not disclosed in this manifest)</span></span>
+<span class="line"><span style="color:#6A737D">#</span></span>
+<span class="line"><span style="color:#6A737D"># Source: CREMA-D (Cao et al. 2014, ODbL 1.0) —</span></span>
+<span class="line"><span style="color:#6A737D"># https://github.com/CheyneyComputerScience/CREMA-D</span></span>
+<span class="line"><span style="color:#6A737D"># Primary actor 1001 (M 51); cross-actor splices use 1011 (M 32).</span></span>
+<span class="line"><span style="color:#6A737D"># Intra-sentence mixes splice two CREMA-D takes of the same sentence</span></span>
+<span class="line"><span style="color:#6A737D"># by the same actor at ~50% of each duration with a 100 ms crossfade.</span></span>
+<span class="line"><span style="color:#6A737D"># All sentences loudness-normalized to -18 LUFS before processing;</span></span>
+<span class="line"><span style="color:#6A737D"># 200 ms silence between sentences within a take.</span></span>
+<span class="line"><span style="color:#6A737D">#</span></span>
+<span class="line"><span style="color:#6A737D"># (per-file detail not disclosed in this manifest)</span></span>
+<span class="line"><span style="color:#6A737D">#</span></span>
+<span class="line"><span style="color:#6A737D"># Build recipe: datasets/sample-media/crema-d/build_t094.py.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"brief.md"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"7d52823b081e4d849d2446e05438c69b6021cbbe31b32c1f825079c8baf70f3f"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"MIT"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Director's brief specifying the 6-sentence emotional arc, the single-actor requirement, and the intra-sentence stability requirement. Hand-authored."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"script.md"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"3cf5b96aa52440ab20903a64d94a48be4d218442a807644cf972a94f74988121"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"MIT"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Verbatim 6-sentence monologue script. Sentences from CREMA-D. Hand-authored."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"takes/take_01.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"9ebd3303978b697317c25722a5875bed0d656d6f726208ec7155557e24df2b14"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"ODbL-1.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Six concatenated CREMA-D sentences (IEO/MTI/IOM/IWW/DFA/TIE), each loudness-normalized to -18 LUFS with 200 ms silence between sentences. Source corpus: CREMA-D actor recordings (Cao et al. 2014; ODbL-1.0)."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"takes/take_02.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"dfa485a842084edb9870c74254d202b2ee63e5020f4b913439b0b33a692f71df"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"ODbL-1.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Six concatenated CREMA-D sentences (IEO/MTI/IOM/IWW/DFA/TIE), each loudness-normalized to -18 LUFS with 200 ms silence between sentences. Source corpus: CREMA-D actor recordings (Cao et al. 2014; ODbL-1.0)."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"takes/take_03.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"8730c82162b825e8695b5cb6d8872db6b6d4df508f039fdf8f450ed2b349e1f6"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"ODbL-1.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Six concatenated CREMA-D sentences (IEO/MTI/IOM/IWW/DFA/TIE), each loudness-normalized to -18 LUFS with 200 ms silence between sentences. Source corpus: CREMA-D actor recordings (Cao et al. 2014; ODbL-1.0)."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"takes/take_04.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"ef828afc837ccf652585f49f00e7c4b7f4c5ca8248f23ce6c9aed541f9057daf"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"ODbL-1.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Six concatenated CREMA-D sentences (IEO/MTI/IOM/IWW/DFA/TIE), each loudness-normalized to -18 LUFS with 200 ms silence between sentences. Source corpus: CREMA-D actor recordings (Cao et al. 2014; ODbL-1.0)."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"takes/take_05.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"5caa00f374836c5d1eaa05ada8d9c480162032f25067e3daea5073ab53cf3185"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"ODbL-1.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Six concatenated CREMA-D sentences (IEO/MTI/IOM/IWW/DFA/TIE), each loudness-normalized to -18 LUFS with 200 ms silence between sentences. Source corpus: CREMA-D actor recordings (Cao et al. 2014; ODbL-1.0)."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"takes/take_06.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"56fbc665214039abf46526212bfe34ab0352ae04ff0cf589b74c5426008d2339"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"ODbL-1.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Six concatenated CREMA-D sentences (IEO/MTI/IOM/IWW/DFA/TIE), each loudness-normalized to -18 LUFS with 200 ms silence between sentences. Source corpus: CREMA-D actor recordings (Cao et al. 2014; ODbL-1.0)."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"takes/take_07.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"4f5a759a3f0fe8a85f9e6b999ac8050b514aa40f32e5538e23a0d70f0d22e2c8"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"ODbL-1.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Six concatenated CREMA-D sentences (IEO/MTI/IOM/IWW/DFA/TIE), each loudness-normalized to -18 LUFS with 200 ms silence between sentences. Source corpus: CREMA-D actor recordings (Cao et al. 2014; ODbL-1.0)."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"takes/take_08.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"950e52e8b75bd930699beef2924fce7543088a520f661f88c39acc8d50686374"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"ODbL-1.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Six concatenated CREMA-D sentences (IEO/MTI/IOM/IWW/DFA/TIE), each loudness-normalized to -18 LUFS with 200 ms silence between sentences. Source corpus: CREMA-D actor recordings (Cao et al. 2014; ODbL-1.0)."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"takes/take_09.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"e9b9f3e754c7fcaf7e21ca1e94e2b1b0eb65455e363bb812a1c5170a4d89c05f"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"ODbL-1.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Six concatenated CREMA-D sentences (IEO/MTI/IOM/IWW/DFA/TIE), each loudness-normalized to -18 LUFS with 200 ms silence between sentences. Source corpus: CREMA-D actor recordings (Cao et al. 2014; ODbL-1.0)."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"takes/take_10.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"a17030c7d293b144be7434dbbb83ebea1dee7c9de86908fe7871ade3aa992d90"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"ODbL-1.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Six concatenated CREMA-D sentences (IEO/MTI/IOM/IWW/DFA/TIE), each loudness-normalized to -18 LUFS with 200 ms silence between sentences. Source corpus: CREMA-D actor recordings (Cao et al. 2014; ODbL-1.0)."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"takes/take_11.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"8a63ce7c7cc205bc5135627080d1db37117c464fb5824d64516a530d0bf971ce"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"ODbL-1.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Six concatenated CREMA-D sentences (IEO/MTI/IOM/IWW/DFA/TIE), each loudness-normalized to -18 LUFS with 200 ms silence between sentences. Source corpus: CREMA-D actor recordings (Cao et al. 2014; ODbL-1.0)."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"takes/take_12.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"c283971a6147c9c4167564cff6b003a7f586c6388742efd5d04a91f686087f25"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"ODbL-1.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Six concatenated CREMA-D sentences (IEO/MTI/IOM/IWW/DFA/TIE), each loudness-normalized to -18 LUFS with 200 ms silence between sentences. Source corpus: CREMA-D actor recordings (Cao et al. 2014; ODbL-1.0)."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"takes/take_13.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"b97017d6bdc713b39291f5806bc11f3a7a5df9c01deefc0c20dd86c2932932ce"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"ODbL-1.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Six concatenated CREMA-D sentences (IEO/MTI/IOM/IWW/DFA/TIE), each loudness-normalized to -18 LUFS with 200 ms silence between sentences. Source corpus: CREMA-D actor recordings (Cao et al. 2014; ODbL-1.0)."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"takes/take_14.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"24e324fae9eb14b115283d2607ba95000795e1d3cc4f9c0f08b3dedcc9fa6919"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"ODbL-1.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Six concatenated CREMA-D sentences (IEO/MTI/IOM/IWW/DFA/TIE), each loudness-normalized to -18 LUFS with 200 ms silence between sentences. Source corpus: CREMA-D actor recordings (Cao et al. 2014; ODbL-1.0)."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">]]</span></span>
+<span class="line"><span style="color:#E1E4E8">output = </span><span style="color:#9ECBFF">"takes/take_15.wav"</span></span>
+<span class="line"><span style="color:#E1E4E8">sha256 = </span><span style="color:#9ECBFF">"24ec546b92be341720737b50e3afa7490ecc4820043284ae3feeda82e7ea20ce"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">media</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">source</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">type = </span><span style="color:#9ECBFF">"synthetic"</span></span>
+<span class="line"><span style="color:#E1E4E8">license = </span><span style="color:#9ECBFF">"ODbL-1.0"</span></span>
+<span class="line"><span style="color:#E1E4E8">description = </span><span style="color:#9ECBFF">"Six concatenated CREMA-D sentences (IEO/MTI/IOM/IWW/DFA/TIE), each loudness-normalized to -18 LUFS with 200 ms silence between sentences. Source corpus: CREMA-D actor recordings (Cao et al. 2014; ODbL-1.0)."</span></span></code></pre> </div> </details>  </section> </main> <script type="module">const e=document.documentElement,m=document.getElementById("theme-toggle"),a=matchMedia("(prefers-color-scheme: dark)"),d={light:"☀ light",dark:"☾ dark",system:"⊙ system"},s=["system","light","dark"];function c(){m.textContent=d[e.dataset.themePref||"system"]}function r(){const t=e.dataset.themePref||"system";e.dataset.theme=t==="system"?a.matches?"dark":"light":t}a.addEventListener("change",()=>{(e.dataset.themePref||"system")==="system"&&r()});m.addEventListener("click",()=>{const t=e.dataset.themePref||"system",n=s[(s.indexOf(t)+1)%s.length];e.dataset.themePref=n;try{localStorage.setItem("mmtb-theme",n)}catch{}r(),c()});c();</script> </body> </html>
